@@ -133,12 +133,12 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 					))}
 			</MuiMenu>
 			<MuiContainerFooter fixed>
-				<MuiContainerDarkMode fixed>
+				{/* <MuiContainerDarkMode fixed>
 					<MuiPaper variant="outlined">
 						Modo noturno
 						<MaterialUISwitch checked={toggle} theme={theme} onChange={handleChangeToggle} />
 					</MuiPaper>
-				</MuiContainerDarkMode>
+				</MuiContainerDarkMode> */}
 				<MuiTypographyFooter variant="inherit" onClick={handleCreatedBy}>
 					Desenvolvido com ❤ <br /> por Codecrafterrs
 				</MuiTypographyFooter>

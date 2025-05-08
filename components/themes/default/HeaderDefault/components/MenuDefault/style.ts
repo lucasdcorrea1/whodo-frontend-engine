@@ -19,7 +19,8 @@ export const MuiListItem = styled(ListItem)`
 export const MuiButton = styled(Button)`
 	text-transform: none;
 	gap: 6px;
-	color: #333;
+	color: ${({ theme }) => theme.palette.background.default};
+	filter: invert(1) grayscale(1) brightness(1.3) contrast(10000);
 	padding: 8px 16px;
 	font-size: 14px;
 	border-radius: 0;

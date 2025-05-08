@@ -1,12 +1,13 @@
 import { Product, ProductsParams } from '@/models/ProductInterface';
 import { api } from './Api';
+import axios from 'axios';
 
 class ProductApi {
 	static async fetchProducts(params?: ProductsParams): Promise<Product[]> {
 		try {
 			const {
 				data: { items },
-			} = await api.get('/product', {
+			} = await axios.get('http://localhost:8035/api/v1/products', {
 				params,
 			});
 

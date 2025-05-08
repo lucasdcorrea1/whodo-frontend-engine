@@ -60,6 +60,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/code-crafterrs-ecommerce-admin-api/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'whodo-bucket-s3.s3.amazonaws.com',
+				port: '',
+				pathname: '/**',
+			},
 		],
 	},
 

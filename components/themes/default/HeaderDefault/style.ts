@@ -27,12 +27,15 @@ export const MuiGridContainer = styled(Grid)`
 export const MuiButton = styled(IconButton)`
 	& {
 		align-items: center;
+		color: ${({ theme }) => theme.palette.background.default};
+		filter: invert(1) grayscale(1) brightness(1.3) contrast(10000);
+		mix-blend-mode: luminosity;
 	}
 `;
 
 export const MuiButtonSearch = styled(Button)`
 	& {
-		color: #333;
+		color: ${({ theme }) => theme.palette.primary.contrastText};
 		text-transform: none;
 		align-items: center;
 	}

@@ -1,10 +1,10 @@
 export interface Product {
 	id: number;
-	name: string;
+	title: string;
 	images: Array<ProductImages>;
 	// rating: number;
 	price: number;
-	priceDiscount: number;
+	discount: number;
 	description: string;
 }
 
