@@ -57,35 +57,19 @@ const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 
 	return (
 		<>
-			<MuiList>
+			{/* <MuiList>
 				{menu.item.map((menuItem: Item) => (
 					<MuiListItem key={menuItem.id} disablePadding>
 						<MuiButton onClick={e => handleOpenMenu(e, menuItem)} aria-controls="simple-menu" aria-haspopup="true">
 							{menuItem.name}
 							{menuItem.subitem && menuItem.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
-						</MuiButton>
+						</MuiButton> 
 					</MuiListItem>
 				))}
-			</MuiList>
+			</MuiList> */}
 
-			<MuiMenu
-				id="simple-menu"
-				anchorEl={anchorEl}
-				open={Boolean(anchorEl)}
-				onClose={handleCloseMenu}
-				keepMounted
-				anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-				transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-			>
-				{currentSubmenu.map((sub: SubItem) => (
-					<MuiMenuItem key={sub.id} onClick={e => handleOpenSubMenu(e, sub)}>
-						{sub.name}
-						{sub.subitem && sub.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
-					</MuiMenuItem>
-				))}
-			</MuiMenu>
 
-			<MuiMenu
+			{/* <MuiMenu
 				id="sub-submenu"
 				anchorEl={submenuAnchorEl}
 				open={Boolean(submenuAnchorEl)}
@@ -108,7 +92,7 @@ const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 						{subSub.name}
 					</MuiMenuItem>
 				))}
-			</MuiMenu>
+			</MuiMenu> */}
 		</>
 	);
 };

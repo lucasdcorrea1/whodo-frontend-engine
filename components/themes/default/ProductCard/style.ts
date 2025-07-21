@@ -33,6 +33,7 @@ export const TitleProduct = styled(Typography)`
 
 export const PriceProduct = styled(Typography)`
 	text-align: center;
+	font-weight: 700;
 `;
 
 export const PriceDiscountProduct = styled(Typography)`
@@ -49,9 +50,9 @@ export const MuiRatting = styled(Rating)``;
 export const MuiButton = styled(Button)`
 	&& {
 		text-transform: none;
-		color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
-
-		border-color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
+		color: ${({ theme }) => theme.palette.background.paper};
+		/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
+		border-color: ${({ theme }) => (theme.palette.secondary.main)};
 		margin-top: 4px;
 		border-radius: 24px;
 	}

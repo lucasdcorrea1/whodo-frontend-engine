@@ -70,9 +70,9 @@ const HomeIndex: React.FC = () => {
 
 	return (
 		<>
-			{modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+			{/* {modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
-			{modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+			{/* {modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
 			{/* Renderização Dinâmica dos Componentes Excluindo ModalNewsletter */}
 			{home.components

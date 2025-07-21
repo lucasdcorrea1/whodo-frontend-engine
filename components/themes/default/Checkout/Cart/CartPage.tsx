@@ -227,7 +227,7 @@ const CartPage = () => {
 										maxHeight={150}
 										id={product.id}
 										src={product.src}
-										title={product.name}
+										title={product.title}
 										price={product.price}
 									/>
 								))}
@@ -236,7 +236,7 @@ const CartPage = () => {
 					) : (
 						<Paper elevation={0}>
 							{checkoutItems.map(product => (
-								<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.name} price={product.price} />
+								<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.title} price={product.price} />
 							))}
 						</Paper>
 					)}

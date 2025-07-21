@@ -3,6 +3,7 @@ import { styled } from '@mui/material/styles';
 
 export const MuiPaper = styled(Paper)`
 	/* margin: 16px; */
+	background-color: transparent;
 	padding: 16px 0;
 `;
 

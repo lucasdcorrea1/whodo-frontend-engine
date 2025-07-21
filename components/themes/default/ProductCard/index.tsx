@@ -14,9 +14,10 @@ import {
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
-import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Rating, Typography } from '@mui/material';
-import { Close, FavoriteBorderOutlined, RemoveRedEye } from '@mui/icons-material';
+import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Rating, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { AddShoppingCart, Close, FavoriteBorderOutlined, HdrPlus, RemoveRedEye } from '@mui/icons-material';
 import { Product } from '@/models/ProductInterface';
+
 
 type ProductCardProps = {
 	product: Product;
@@ -26,9 +27,12 @@ type ProductCardProps = {
 const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
 
-	const { id, name, images, price, priceDiscount, description } = product;
+	const theme = useTheme();
+	const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // telas pequenas: abaixo de 600px
+
+	const { id, title, images, price, discount, description } = product;
 	const handleAddToCart = () => {
-		addCheckoutItem({ id, name, src: images.find(image => image.isMain)?.url || '', price: priceDiscount || price, quantity: 1 });
+		addCheckoutItem({ id, title, src: images.find(image => image.isMain)?.url || '', price: discount || price, quantity: 1 });
 		handleCloseModal();
 	};
 
@@ -59,10 +63,10 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 						<Grid item xs={12}>
 							<Box>
 								<Typography variant="h6" fontWeight={700}>
-									{name}
+									{title}
 								</Typography>
 								<Typography color="primary" variant="subtitle2" fontWeight={700}>
-									{toMoney(priceDiscount || price)}
+									{toMoney(discount || price)}
 								</Typography>
 								{/* <Rating value={rating} readOnly /> */}
 								<Typography variant="subtitle1">{description}</Typography>
@@ -86,21 +90,26 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 					</IconButton>
 				</Box> */}
 				<MuiContainer>
-					<MuiImage src={images.find(image => image.isMain)?.url || ''} alt="Imagem banner" layout="fill" objectFit="contain" />
+					<MuiImage src={images.length ? images[0].url : ''} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
 
 				<TitleProduct variant="subtitle2" gutterBottom>
-					{name}
+					{title}
 				</TitleProduct>
 				<ProductPrice>
-					{priceDiscount && <PriceDiscountProduct>{toMoney(price)}</PriceDiscountProduct>}
+					{discount && <PriceDiscountProduct>{toMoney(price)}</PriceDiscountProduct>}
 					<PriceProduct fontWeight="bold" color="primary">
-						{toMoney(priceDiscount || price)}
+						{toMoney(discount || price)}
 					</PriceProduct>
 				</ProductPrice>
 				{/* <MuiRatting value={rating} precision={0.5} /> */}
 				<MuiButton variant="outlined" disableElevation onClick={handleAddToCart}>
-					{buttonText ? buttonText : 'Adicionar no Carrinho'}
+					{isMobile ? (
+						<>
+							<AddShoppingCart fontSize="small"/>
+							Adicionar
+						</>
+					) : 'Adicionar no Carrinho'}
 				</MuiButton>
 			</MuiPaper>
 		</>

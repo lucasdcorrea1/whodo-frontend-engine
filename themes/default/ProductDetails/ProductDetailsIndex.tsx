@@ -48,7 +48,7 @@ const ProductDetailsIndex = () => {
 				</Grid>
 				<Grid item xs={12} md={6} lg={6}>
 					<Typography variant="h5" fontWeight={700}>
-						{product.name}
+						{product.title}
 					</Typography>
 					<Typography display="flex" alignItems="center" gap={1} variant="subtitle2" fontWeight={500}>
 						Marca: <Typography fontWeight={800}>Nayke</Typography>

@@ -25,7 +25,7 @@ export const MuiButton = styled(Button)`
 	border-radius: 0;
 	min-width: 0;
 	justify-content: flex-start;
-
+	background-color: #f5f5f5;
 	&:hover {
 		background-color: #f5f5f5;
 	}
@@ -41,8 +41,7 @@ export const MuiMenu = styled(Menu)`
 export const MuiMenuItem = styled(MenuItem)`
 	height: 36px;
 	font-size: 14px;
-	color: #333;
-
+	background-color: #f5f5f5;
 	&:hover {
 		background-color: #f5f5f5;
 	}

@@ -115,11 +115,11 @@ const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 					<Grid item>
 						<Grid container spacing={1} justifyContent="flex-end">
 							{/* Botão de adicionar ao carrinho */}
-							<Grid item>
+							{/* <Grid item>
 								<MuiButton variant="contained" disableElevation onClick={handleAddToCart}>
-									{buttonText ? buttonText : 'Adicionar no Carrinho'}
+									Adicionar  Carrinho
 								</MuiButton>
-							</Grid>
+							</Grid> */}
 
 							{/* IconButton de ver detalhes */}
 							<Grid item>

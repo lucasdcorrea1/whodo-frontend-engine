@@ -4,6 +4,7 @@ import { Banner } from '@/models/BannerInterface';
 
 import { Product } from '@/models/ProductInterface';
 import { api } from './Api';
+import axios from 'axios';
 
 class HomeApi {
 	static async fetchHomePageStructure(companyName: string): Promise<any> {
@@ -17,11 +18,10 @@ class HomeApi {
 	}
 
 	static async fetchProducts(): Promise<Product[]> {
-		const {
-			data: { items },
-		} = await api.get('/product');
+		const response = await axios.get('http://localhost:8035/api/v1/products');
 
-		return items;
+		console.log(response)
+		return response.data;
 	}
 
 	static async fetchBanners(): Promise<Banner[]> {

@@ -8,11 +8,15 @@ export const MuiTypography = styled(Typography)`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	color: ${({ theme }) => theme.palette.background.default};
+	/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
 `;
 
 export const MuiButton = styled(Button)`
 	&& {
-		color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
+		color: ${({ theme }) => theme.palette.background.default};
+		/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
+		/* mix-blend-mode: difference; */
 		text-transform: none;
 		font-weight: 300;
 		padding: 12px;

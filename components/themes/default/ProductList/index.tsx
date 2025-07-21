@@ -64,7 +64,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 				<Grid container spacing={1} xs={12} md={12} lg={12}>
 					{products.slice(0, maxItems ? maxItems : products.length).map(product => (
 						<Grid key={product.id} item xs={xs ?? 12} md={md ?? 4} lg={lg ?? 2}>
-							<ProductCard buttonText="Adicionar Carrinho" product={product} />
+							<ProductCard  product={product} />
 						</Grid>
 					))}
 				</Grid>

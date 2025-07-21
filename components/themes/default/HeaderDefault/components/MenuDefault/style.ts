@@ -19,20 +19,24 @@ export const MuiListItem = styled(ListItem)`
 export const MuiButton = styled(Button)`
 	text-transform: none;
 	gap: 6px;
-	color: #333;
+	background-color: black;
+	color: white;
+	/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
 	padding: 8px 16px;
 	font-size: 14px;
 	border-radius: 0;
 	min-width: 0;
 	justify-content: flex-start;
 
-	&:hover {
+	/* &:hover {
 		background-color: #f5f5f5;
-	}
+	} */
 `;
 
 export const MuiMenu = styled(Menu)`
 	& .MuiPaper-root {
+		background-color: black;
+		color: white;
 		border-radius: 0;
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
 	}
@@ -41,10 +45,11 @@ export const MuiMenu = styled(Menu)`
 export const MuiMenuItem = styled(MenuItem)`
 	height: 36px;
 	font-size: 14px;
-	color: #333;
+	color: white;
 
 	&:hover {
 		background-color: #f5f5f5;
+		color: black;
 	}
 `;
 
@@ -60,9 +65,10 @@ export const NextLink = styled(Link)`
 	padding: 8px 16px;
 	text-decoration: none;
 	font-size: 14px;
-	color: #333;
+	color: white;
 
 	&:hover {
 		background-color: #f5f5f5;
+		color: black;
 	}
 `;
