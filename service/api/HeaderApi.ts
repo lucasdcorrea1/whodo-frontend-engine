@@ -4,8 +4,8 @@ import { Header } from '@/models/HeaderInterface';
 import { api } from './Api';
 class HeaderApi {
 	static async fetchMenu(): Promise<Header> {
-		const results = await api.get('product/categories');
-		const categories = results.data;
+		// const results = await api.get('product/categories');
+		// const categories = results.data;
 		return {
 			shopName: 'Loja Exemplo',
 			menu: {
@@ -19,27 +19,52 @@ class HeaderApi {
 					},
 					{
 						id: 2,
-						name: 'Produtos',
-						route: '',
+						name: 'Drones',
+						route: '/drones',
 						subitem: [
-							...categories.map((category: any) => ({
-								id: category.id,
-								name: category.name,
-								route: `/category/${category.name}`,
-								subitem: null,
-							})),
 							{
 								id: 1,
-								name: 'Ver tudo',
-								route: '/produtos',
+								name: 'Agricolas',
+								route: '/drones/agricolas',
+								subitem: null,
+							},
+							{
+								id: 1,
+								name: 'Customer',
+								route: '/drones/customer',
 								subitem: null,
 							},
 						],
 					},
 					{
 						id: 3,
-						name: 'Política',
-						route: '/',
+						name: 'Serviços',
+						route: '/services',
+						subitem: [
+							{
+								id: 1,
+								name: 'Assistência Técnica',
+								route: '/services/technical-assistance',
+								subitem: null,
+							},
+							{
+								id: 2,
+								name: 'Reparo de Baterias',
+								route: '/services/battery-repair',
+								subitem: null,
+							},
+						],
+					},
+					{
+						id: 4,
+						name: 'Sobre',
+						route: '/about',
+						subitem: null,
+					},
+					{
+						id: 5,
+						name: 'Peças',
+						route: '/parts',
 						subitem: null,
 					},
 				],

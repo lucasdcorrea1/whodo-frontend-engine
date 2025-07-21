@@ -16,6 +16,11 @@ import PromotionalBannerNeon from '@/components/themes/neon/PromotionalBanner';
 import PromotionalBanner2Neon from '@/components/themes/neon/PromotionalBanner2';
 import ModalNewsletterNeon from '@/components/themes/neon/ModalNewsletter';
 import MarqueeTextNeon from '@/components/themes/neon/ScrollingBanner2';
+import ScrollingBannerNex from '@/components/themes/nex/ScrollingBanner';
+import CarouselNex from '@/components/themes/nex/CarouselDefault';
+import BannerPrimaryNex from '@/components/themes/nex/BannerPrimary';
+import ContentInfoNex from '@/components/themes/nex/ContentInfo';
+import BannerVideoNex from '@/components/themes/nex/BannerVideo';
 
 const componentsMap: any = {
 	default: {
@@ -37,6 +42,13 @@ const componentsMap: any = {
 		PromotionalBanner: PromotionalBannerNeon,
 		PromotionalBanner2: PromotionalBanner2Neon,
 		ScrollingBanner: MarqueeTextNeon,
+	},
+	nex: {
+		ScrollingBanner: ScrollingBannerNex,
+		Carousel: CarouselNex,
+		BannerPrimary: BannerPrimaryNex,
+		ContentInfo: ContentInfoNex,
+		BannerVideo: BannerVideoNex,
 	},
 };
 

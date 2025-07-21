@@ -3,4 +3,8 @@ export interface Banner {
 	title: string;
 	description: string;
 	imageUrl: string;
+	button?: {
+		text: string;
+		url: string;
+	};
 }

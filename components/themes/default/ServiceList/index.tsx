@@ -1,53 +1,51 @@
 import React from 'react';
 import 'react-multi-carousel/lib/styles.css';
 import { MuiGrid, BoxService, MuiBox, MuiPaper, ServiceDescription, ServiceTitle, MuiContainer } from './style';
-import { LocalShippingOutlined, PaymentOutlined, SecurityOutlined, ShoppingBag, ShoppingBagOutlined, WhatsApp } from '@mui/icons-material';
+import { 
+  BatteryChargingFull, 
+  Engineering, 
+  Agriculture,
+  Settings,
+  GpsFixed,
+  Support
+} from '@mui/icons-material';
 
 const ServiceList = () => {
-	return (
-		<MuiContainer>
-			<MuiPaper elevation={0}>
-				<MuiGrid container>
-					<MuiGrid item xs={12} md={6} lg={3}>
-						<MuiBox>
-							<LocalShippingOutlined fontSize="large" />
-							<BoxService>
-								<ServiceTitle>Frete grátis</ServiceTitle>
-								<ServiceDescription>Compras acima de R$399,90</ServiceDescription>
-							</BoxService>
-						</MuiBox>
-					</MuiGrid>
-					<MuiGrid item xs={12} md={6} lg={3}>
-						<MuiBox>
-							<SecurityOutlined fontSize="large" />
-							<BoxService>
-								<ServiceTitle>Pagamento seguro</ServiceTitle>
-								<ServiceDescription>Proteção HTTPS</ServiceDescription>
-							</BoxService>
-						</MuiBox>
-					</MuiGrid>
-					<MuiGrid item xs={12} md={6} lg={3}>
-						<MuiBox>
-							<WhatsApp fontSize="large" />
-							<BoxService>
-								<ServiceTitle>WhatsApp</ServiceTitle>
-								<ServiceDescription>Fale com nossas atendentes</ServiceDescription>
-							</BoxService>
-						</MuiBox>
-					</MuiGrid>
-					<MuiGrid item xs={12} md={6} lg={3}>
-						<MuiBox>
-							<PaymentOutlined fontSize="large" />
-							<BoxService>
-								<ServiceTitle>Parcelamento</ServiceTitle>
-								<ServiceDescription>Parcele em até 12x sem juros</ServiceDescription>
-							</BoxService>
-						</MuiBox>
-					</MuiGrid>
-				</MuiGrid>
-			</MuiPaper>
-		</MuiContainer>
-	);
+  return (
+    <MuiContainer>
+      <MuiPaper elevation={0}>
+        <MuiGrid container>
+          <MuiGrid item xs={12} md={4} lg={4}>
+            <MuiBox>
+              <BatteryChargingFull fontSize="large" />
+              <BoxService>
+                <ServiceTitle>Manutenção de Baterias</ServiceTitle>
+                <ServiceDescription>Reparo e otimização de baterias DJI</ServiceDescription>
+              </BoxService>
+            </MuiBox>
+          </MuiGrid>
+          <MuiGrid item xs={12} md={4} lg={4}>
+            <MuiBox>
+              <Engineering fontSize="large" />
+              <BoxService>
+                <ServiceTitle>Customização</ServiceTitle>
+                <ServiceDescription>Drones personalizados para sua necessidade</ServiceDescription>
+              </BoxService>
+            </MuiBox>
+          </MuiGrid>
+          <MuiGrid item xs={12} md={4} lg={4}>
+            <MuiBox>
+              <Settings fontSize="large" />
+              <BoxService>
+                <ServiceTitle>Assistência Técnica</ServiceTitle>
+                <ServiceDescription>Manutenção especializada DJI</ServiceDescription>
+              </BoxService>
+            </MuiBox>
+          </MuiGrid>
+        </MuiGrid>
+      </MuiPaper>
+    </MuiContainer>
+  );
 };
 
 export default ServiceList;

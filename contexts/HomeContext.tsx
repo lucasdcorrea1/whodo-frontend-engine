@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import HomeApi from '@/service/api/HomeApi';
 import { HomePage } from '@/models/HomeInterface';
 import { Banner } from '@/models/BannerInterface';
 import Loading from '@/components/themes/default/Loading';
+import { mockPageData, mockProducts, mockBanners } from '@/service/mockData';
 
 interface HomeContextType {
 	home: HomePage;
@@ -15,8 +15,6 @@ interface HomeContextType {
 const HomeContext = createContext<HomeContextType | undefined>(undefined);
 
 export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
-
 	const [home, setHome] = useState<HomePage>({
 		seo: {
 			title: '',
@@ -35,38 +33,37 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
 	const fetchHomePageStructure = async () => {
 		setLoading(true);
-		const homePage = await HomeApi.fetchHomePageStructure(company);
-
+		// Simulando uma chamada de API
+		await new Promise(resolve => setTimeout(resolve, 500));
 		setHome(prevState => ({
 			...prevState,
-			components: JSON.parse(homePage.templateJsonData),
+			components: mockPageData.home.components,
 		}));
-
 		setLoading(false);
 	};
+
 	const fetchProducts = async () => {
 		setLoadingProducts(true);
-		const products = await HomeApi.fetchProducts();
-
+		// Simulando uma chamada de API
+		await new Promise(resolve => setTimeout(resolve, 500));
 		setHome(prevState => ({
 			...prevState,
-			products: products,
+			products: mockProducts,
 		}));
 		setLoadingProducts(false);
 	};
 
 	const fetchBanners = async () => {
 		setLoadingBanners(true);
-		const banners = await HomeApi.fetchBanners();
+		// Simulando uma chamada de API
+		await new Promise(resolve => setTimeout(resolve, 500));
 		setLoadingBanners(false);
-
-		return banners;
+		return mockBanners;
 	};
 
 	const fetchHomeData = () => {
 		fetchHomePageStructure().then(() => {
 			fetchProducts();
-			// fetchBanners();
 		});
 	};
 
@@ -81,8 +78,19 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	if (loading) {
 		return <Loading />;
 	}
+
 	return (
-		<HomeContext.Provider value={{ home, loadingProducts, fetchBanners, loadingBanners, fetchHomeData }}>{children}</HomeContext.Provider>
+		<HomeContext.Provider
+			value={{
+				home,
+				loadingProducts,
+				fetchBanners,
+				loadingBanners,
+				fetchHomeData,
+			}}
+		>
+			{children}
+		</HomeContext.Provider>
 	);
 };
 

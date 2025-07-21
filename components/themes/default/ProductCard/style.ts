@@ -51,7 +51,7 @@ export const MuiButton = styled(Button)`
 	&& {
 		text-transform: none;
 		color: ${({ theme }) => theme.palette.background.paper};
-		filter: invert(1) grayscale(1) brightness(1.3) contrast(10000);
+		/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
 		border-color: ${({ theme }) => (theme.palette.secondary.main)};
 		margin-top: 4px;
 		border-radius: 24px;

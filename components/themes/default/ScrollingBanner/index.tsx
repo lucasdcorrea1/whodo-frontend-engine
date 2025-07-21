@@ -4,16 +4,17 @@ import { ScrollingBanner, ScrollingContent, ScrollingItem } from './style';
 
 import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
 import { Banner } from '@/models/BannerInterface';
+import { mockBanners } from '@/service/mockData';
 
 const MarqueeText: React.FC = () => {
 	const [bannerList, setBannerList] = useState<Banner[]>([]);
-	const { fetchBanners } = useStoreTheme();
+	// const { fetchBanners } = useStoreTheme();
 
 	useEffect(() => {
-		fetchBanners().then(res => {
-			setBannerList(res || []);
-		});
-	}, [fetchBanners]);
+		setBannerList(mockBanners);
+		// fetchBanners().then(res => {
+		// });
+	}, []);
 
 	if (!bannerList.length) return null;
 

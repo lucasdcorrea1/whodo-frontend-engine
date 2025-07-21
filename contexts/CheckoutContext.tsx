@@ -45,9 +45,16 @@ interface CheckoutContextType {
 const CheckoutContext = createContext<CheckoutContextType | undefined>(undefined);
 
 const getStoredCheckout = (): CartCheckout => {
-	const stored = localStorage.getItem('checkout') && JSON.parse(localStorage.getItem('checkout') as string);
+	if (typeof window === 'undefined') {
+		return initialStateCartCheckout;
+	}
 
-	return stored || initialStateCartCheckout;
+	const stored = localStorage.getItem('checkout');
+	try {
+		return stored ? JSON.parse(stored) : initialStateCartCheckout;
+	} catch {
+		return initialStateCartCheckout;
+	}
 };
 
 export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

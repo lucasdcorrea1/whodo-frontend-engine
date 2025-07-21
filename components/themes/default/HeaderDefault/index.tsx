@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
 import { Menu, PersonOutline, SearchOutlined, ShoppingBagOutlined } from '@mui/icons-material';
-import { Typography, useMediaQuery } from '@mui/material';
+import { Box, Typography, useMediaQuery } from '@mui/material';
 
 import { useTheme } from '@mui/material/styles';
 
@@ -83,9 +83,9 @@ const Header = () => {
 
 	return (
 		<>
-			<DrawerCart open={drawerCart} onClose={handleCloseDrawerCart} />
-			<ModalLogin open={loginModal} onClose={handleCloseModalLogin} />
-			<DrawerSearch open={drawerSearch} onClose={handleCloseDrawerSearch} />
+			{/* <DrawerCart open={drawerCart} onClose={handleCloseDrawerCart} /> */}
+			{/* <ModalLogin open={loginModal} onClose={handleCloseModalLogin} /> */}
+			{/* <DrawerSearch open={drawerSearch} onClose={handleCloseDrawerSearch} /> */}
 
 			<MuiMenu
 				id="basic-menu"
@@ -110,18 +110,24 @@ const Header = () => {
 			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGridContainer container>
-						<MuiGrid item xs={1}>
+						<MuiGrid item xs={3}>
 							<NextImage
+								sx={{
+									marginTop: '10px',
+								}}
 								alt="banner"
-								height={50}
-								width={70}
-								src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
+								height={60}
+								width={90}
+								src="/assets/images/banners/nex/logo.png"
 							/>
+							{/* <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'start', justifyContent: 'start' }}>
+								<Typography variant="h6" fontWeight={600}>Nexdrones</Typography>
+							</Box> */}
 						</MuiGrid>
 						<MuiGrid item xs={6} justifyContent="start">
 							<MenuDefault menu={menu} />
 						</MuiGrid>
-						<MuiGrid item xs={5} justifyContent="end">
+						{/* <MuiGrid item xs={5} justifyContent="end">
 							<MuiButtonSearch onClick={handleSearch} aria-label="search">
 								<SearchOutlined fontSize="medium" />
 								<Typography variant="body1">Buscar</Typography>
@@ -134,7 +140,7 @@ const Header = () => {
 									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
-						</MuiGrid>
+						</MuiGrid> */}
 					</MuiGridContainer>
 				) : (
 					<MuiGridContainer container>
@@ -152,7 +158,7 @@ const Header = () => {
 								src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
 							/>
 						</MuiGrid>
-						<MuiGrid item xs={5} justifyContent="end">
+						{/* <MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={handleSearch}>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
@@ -164,7 +170,7 @@ const Header = () => {
 									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
-						</MuiGrid>
+						</MuiGrid> */}
 					</MuiGridContainer>
 				)}
 			</MuiContainer>

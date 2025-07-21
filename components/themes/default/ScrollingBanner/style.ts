@@ -40,8 +40,8 @@ export const ScrollingItem = styled('div')`
 	display: inline-block;
 	margin-right: 40px;
 	font-size: 12px;
-	color: ${({ theme }) => theme.palette.primary.main};
-	filter: invert(1) grayscale(1) brightness(1.3) contrast(10000);
+	/* color: ${({ theme }) => theme.palette.primary.main}; */
+	/* filter: invert(1) grayscale(1) brightness(1.3) contrast(10000); */
 	mix-blend-mode: luminosity;
 	opacity: 1;
 	text-align: center;

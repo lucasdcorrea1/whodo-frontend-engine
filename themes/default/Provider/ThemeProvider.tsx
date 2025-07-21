@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, ThemeOptions } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Header from '../Header';
 import { Public_Sans } from 'next/font/google';
@@ -33,7 +33,7 @@ interface StoreThemeProviderProps {
 }
 
 export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children }) => {
-	const [themeName, setThemeName] = useState<Theme>('light');
+	const [themeName, setThemeName] = useState<Theme>('dark');
 	const { themeJson } = useThemeContext();
 
 	const toggleTheme = (theme: Theme) => {
@@ -55,8 +55,8 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 		}
 	}
 
-	const muiThemeConfig = themeJson ? parseAndAdjustTheme(themeJson) : {};
-	const theme = createTheme(muiThemeConfig);
+	// const muiThemeConfig = themeJson ? parseAndAdjustTheme(themeJson) : {};
+	const theme = createTheme(themeJson);
 
 	const fetchBanners = async () => {
 		const banners = await ThemeApi.fetchBanners();
@@ -69,7 +69,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 				<ThemeProvider theme={theme}>
 					<CssBaseline enableColorScheme={true} />
 					<CheckoutProvider>
-						<MarqueeText />
+						{/* <MarqueeText /> */}
 						<Header />
 						{children}
 						<Footer />
