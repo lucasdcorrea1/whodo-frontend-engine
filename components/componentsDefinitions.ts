@@ -1,75 +1,114 @@
-/**
- * Cada definição descreve o que é permitido e como inicializar.
- */
+import { ComponentType } from 'react';
+
 export interface ComponentDefinition {
-	type: string; // ex: "Grid", "Container", "Typography" ...
-	label: string; // Nome que aparece no editor
-	canHaveChildren: boolean; // se pode ter "children" ou não
-	allowedChildren: string[]; // lista de "type" que pode ser filho
-	themes: string[]; // ex: ["default", "neon"]
-	defaultTheme: string; // qual theme será escolhido inicialmente
-	defaultProps: Record<string, any>; // props iniciais
+  id: string;
+  type: string;
+  theme: string;
+  props: any;
+  visible?: boolean;
 }
 
-export const componentDefinitions: ComponentDefinition[] = [
-	{
-		type: 'Grid',
-		label: 'Grid Layout',
-		canHaveChildren: true,
-		allowedChildren: ['Container'], // Somente Container pode ser filho
-		themes: ['default', 'neon'],
-		defaultTheme: 'default',
-		defaultProps: {},
-	},
-	{
-		type: 'Container',
-		label: 'Container',
-		canHaveChildren: true,
-		allowedChildren: ['Typography', 'PromotionalBanner', 'ProductList'],
-		themes: ['default', 'neon'],
-		defaultTheme: 'default',
-		defaultProps: {},
-	},
-	{
-		type: 'Typography',
-		label: 'Typography',
-		canHaveChildren: false,
-		allowedChildren: [],
-		themes: ['default', 'neon'],
-		defaultTheme: 'default',
-		defaultProps: {
-			text: 'Hello World',
-		},
-	},
-	{
-		type: 'PromotionalBanner',
-		label: 'Promotional Banner',
-		canHaveChildren: false,
-		allowedChildren: [],
-		themes: ['default', 'neon'],
-		defaultTheme: 'default',
-		defaultProps: {
-			src: '/assets/images/banners/promo_01.jpg',
-		},
-	},
-	{
-		type: 'ProductList',
-		label: 'Product List',
-		canHaveChildren: false,
-		allowedChildren: [],
-		themes: ['default', 'neon'],
-		defaultTheme: 'default',
-		defaultProps: {
-			title: 'Mais Vendidos',
-			maxItems: 6,
-			products: 'home.products',
-		},
-	},
-	// Adicione quantos quiser...
-];
+export interface ComponentConfig {
+  type: string;
+  props: {
+    [key: string]: any;
+  };
+  theme?: string;
+  children?: ComponentConfig[];
+}
 
-// para lookup rápido por "type"
-export const componentDefinitionMap: Record<string, ComponentDefinition> = {};
-componentDefinitions.forEach(def => {
-	componentDefinitionMap[def.type] = def;
-});
+export interface ComponentProps {
+  [key: string]: any;
+}
+
+export interface ComponentMap {
+  [key: string]: ComponentType<any>;
+}
+
+export const defaultComponents = {
+  ModalNewsletter: {
+    props: {
+      open: "openModalNewsletter",
+      onClose: "handleCloseModalNewsLetter",
+    }
+  },
+  ProductList: {
+    props: {
+      xs: 6,
+      title: "Mais vendidos",
+      maxItems: 6,
+      priority: "component",
+      products: "home.products",
+    }
+  },
+  ProductSlider: {
+    props: {
+      title: "Promoção Verão 2025",
+      products: "home.products",
+    }
+  },
+  PromotionalBanner: {
+    props: {
+      src: "/assets/images/banners/promo_01.jpg",
+    }
+  }
+};
+
+export const nexComponents = {
+  BannerVideo: {
+    props: {
+      video: {
+        url: "/assets/videos/presentation_01.mp4",
+        height: "700px",
+        opacity: 0.5
+      },
+      contents: [
+        {
+          title: "Título do Banner",
+          subtitle: "Subtítulo do Banner",
+          text: "Descrição do banner com vídeo",
+          url: null
+        }
+      ]
+    }
+  },
+  ContentInfo: {
+    props: {
+      contents: [
+        {
+          title: "Título do Conteúdo",
+          subtitle: "Subtítulo do Conteúdo",
+          text: "Texto descritivo do conteúdo",
+          url: null
+        }
+      ]
+    }
+  },
+  BannerPrimary: {
+    props: {
+      url: "/assets/images/banners/example.jpg",
+      title: "Título do Banner",
+      subtitle: "Subtítulo do Banner",
+      button: {
+        text: "Clique Aqui",
+        url: "#"
+      }
+    }
+  },
+  ServiceList: {
+    props: {
+      services: [
+        {
+          icon: "agriculture",
+          title: "Agricultura",
+          description: "Soluções especializadas para o campo"
+        },
+        {
+          icon: "security",
+          title: "Defesa",
+          description: "Tecnologia de ponta para segurança"
+        }
+      ]
+    }
+  }
+};

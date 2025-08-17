@@ -7,6 +7,9 @@ import ModalNewsletterDefault from '@/components/themes/default/ModalNewsletter'
 import ModalNewsletterNeon from '@/components/themes/neon/ModalNewsletter';
 import { ComponentConfig, Theme } from '@/models/HomeInterface';
 import componentsMap from '@/components/componentsMap';
+import RenderBlocks from '@/components/RenderBlocks';
+import { Render } from "@measured/puck";
+import { conf } from '@/components/Brillify/config';
 
 const HomeIndex: React.FC = () => {
 	const { home } = useHomeContext();
@@ -68,20 +71,22 @@ const HomeIndex: React.FC = () => {
 		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
 	);
 
+	console.log({ home })
 	return (
 		<>
+			<Render config={conf} data={home}/>
 			{/* {modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
 			{/* {modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
-
+			{/* <RenderBlocks blocks={home.components} /> */}
 			{/* Renderização Dinâmica dos Componentes Excluindo ModalNewsletter */}
-			{home.components
+			{/* {home.components
 				.filter(
 					(component: any) =>
 						component.type !== 'ModalNewsletter' ||
 						(component.type === 'ModalNewsletter' && component.theme !== 'default' && component.theme !== 'neon')
 				)
-				.map((component: any, index: any) => renderComponent(component, index))}
+				.map((component: any, index: any) => renderComponent(component, index))} */}
 		</>
 	);
 };

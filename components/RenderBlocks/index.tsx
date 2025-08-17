@@ -1,38 +1,90 @@
 // components/RenderBlocks.tsx
 
 import React from 'react';
+import { Box } from '@mui/material';
 import componentsMap from '../componentsMap';
+import { conf } from '../Brillify/config';
 
-// Cada item = {type, theme, props}
 interface BlockItem {
-	type: string;
-	theme: keyof typeof componentsMap; // "default" | "neon" etc.
-	props: Record<string, any>;
+  id: string;
+  type: string;
+  theme: string;
+  props: Record<string, any>;
 }
 
 interface RenderBlocksProps {
-	blocks: BlockItem[];
+  blocks: BlockItem[];
 }
 
-export default function RenderBlocks({ blocks }: RenderBlocksProps) {
-	return (
-		<>
-			{blocks.map((block, index) => {
-				const { type, theme, props } = block;
+const RenderBlocks: React.FC<RenderBlocksProps> = ({ blocks }) => {
+  const renderSlot = (childrenBlocks: BlockItem[] | undefined) => {
+    const SlotComponent: React.FC<any> = ({ style, className }) => (
+      <Box style={style} className={className}>
+        <RenderBlocks blocks={childrenBlocks || []} />
+      </Box>
+    );
+    return SlotComponent;
+  };
 
-				const TheComponent = componentsMap[theme]?.[type];
-				if (!TheComponent) {
-					return (
-						<div key={index} style={{ border: '1px solid red', padding: 8 }}>
-							<p>
-								Componente <strong>{String(type)}</strong> não encontrado no theme <strong>{String(theme)}</strong>.
-							</p>
-						</div>
-					);
-				}
+  const transformProps = (block: BlockItem) => {
+    const props = { ...(block.props || {}) } as Record<string, any>;
 
-				return <TheComponent key={index} {...props} />;
-			})}
-		</>
-	);
-}
+    // Aliases de tipos
+    const type = block.type === 'Flex' ? 'Container' : block.type;
+
+    // Ajustes específicos por tipo para compatibilidade
+    if (type === 'Space') {
+      if (!('size' in props) && 'height' in props) props.size = props.height;
+    }
+
+    if (type === 'Grid') {
+      if (!('numColumns' in props) && 'columns' in props) props.numColumns = props.columns;
+    }
+
+    if (type === 'BannerPrimary') {
+      if (typeof props.fullWidth === 'boolean') props.fullWidth = props.fullWidth ? 'true' : 'false';
+    }
+
+    // Slots: sempre fornecemos renderizadores recursivos quando houver conteúdo
+    props.items = renderSlot(block.content);
+    props.content = renderSlot(block.content);
+
+    // Propriedades esperadas pelo render do puck (mínimo necessário)
+    props.puck = props.puck || { isEditing: false, dragRef: undefined };
+
+    return { type, props } as { type: string; props: Record<string, any> };
+  };
+
+  return (
+    <>
+      {blocks.map((block) => {
+        const { type, props } = transformProps(block);
+
+        // 1) Tenta pelo mapeamento legado por tema
+        const LegacyComponent = componentsMap[block.theme]?.[type];
+        if (LegacyComponent) {
+          return (
+            <Box key={block.id}>
+              <LegacyComponent {...props} />
+            </Box>
+          );
+        }
+
+        // 2) Fallback: usa novo mapeamento do Brillify (config) chamando o render do componente
+        const PuckComponent = (conf as any)?.components?.[type];
+        if (PuckComponent && typeof PuckComponent.render === 'function') {
+          return (
+            <Box key={block.id}>
+              {PuckComponent.render(props)}
+            </Box>
+          );
+        }
+
+        console.warn(`Componente não encontrado: ${block.theme}.${type}`);
+        return null;
+      })}
+    </>
+  );
+};
+
+export default RenderBlocks;

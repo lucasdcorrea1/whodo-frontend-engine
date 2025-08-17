@@ -1,0 +1,85 @@
+.componentItem {
+  /* display: flex; */
+  /* flex-direction: column; */
+  /* align-items: center; */
+  /* justify-content: center; */
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  /* padding: 20px 0 12px 0; */
+  margin: 8px;
+  /* min-width: 120px; */
+  /* min-height: 120px; */
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+  cursor: grab;
+  border: 1.5px solid #ececec;
+  width: 50%;
+  /* flex: 1 1 45%; */
+  /* max-width: 180px; */
+}
+
+.componentItem:hover {
+  background: #f7f7fa;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  transform: translateY(-2px) scale(1.03);
+  border-color: #d1d5db;
+}
+
+.componentItem:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.iconWrap svg {
+  width: 32px;
+  height: 32px;
+  color: #6366f1;
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #22223b;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin-top: 2px;
+}
+
+@media (max-width: 600px) {
+  .componentItem {
+    min-width: 100px;
+    max-width: 48vw;
+    padding: 14px 0 8px 0;
+  }
+  .iconWrap {
+    width: 36px;
+    height: 36px;
+  }
+  .iconWrap svg {
+    width: 24px;
+    height: 24px;
+  }
+  .name {
+    font-size: 0.95rem;
+  }
+}
+
+/* Grid container para 2 colunas */
+.gridContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  justify-content: flex-start;
+} 

@@ -76,7 +76,7 @@ export const mockBanners: Banner[] = [
     },
 ];
 
-export const mockPageData = {
+export const mockPageDatas = {
   home: {
     components: [
       {
@@ -665,7 +665,7 @@ export const mockPageData = {
   }
 };
 
-export const mockPageNex = {
+export const mockPageData = {
   home: {
     components: [
       {

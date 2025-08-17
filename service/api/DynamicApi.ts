@@ -1,86 +1,107 @@
-// service/api/DynamicApi.ts
-
 import { Component } from '@/models/DynamicInterface';
 import { api } from './Api';
 import axios from 'axios';
+import PageApi from './PageApi';
+
+interface PuckData {
+  content: any[];
+  root: {
+    type: string;
+    props: {
+      title: string;
+      backgroundColor: string;
+      type: string;
+    };
+  };
+  zones: Record<string, any>;
+}
+
+const parseComponents = (items: any[]): Component[] => {
+  return items.map(item => {
+    let parsedProps = {};
+    try {
+      parsedProps = item.props ? JSON.parse(item.props) : {};
+    } catch (err) {
+      console.warn('Erro ao fazer parse de props:', err);
+    }
+
+    return {
+      id: item.id,
+      type: item.type,
+      theme: item.theme,
+      props: parsedProps,
+      children: item.children ? parseComponents(item.children) : [],
+    };
+  });
+};
 
 class DynamicApi {
-	static async fetchPageBySlug(slug: string) {
-		// Exemplo de rota que seu backend pode disponibilizar
-		const response = await fetch(`https://walrus-app-hpj92.ondigitalocean.app//pages`, {
-			method: 'GET',
-			headers: {
-				'Content-Type': 'application/json',
-			},
-		});
+  static async fetchPageBySlug(slug: string) {
+    const websiteId = process.env.NEXT_PUBLIC_SHOP_NAME;
+    if (!websiteId) {
+      throw new Error('Website ID não configurado');
+    }
 
-		if (!response.ok) {
-			throw new Error(`Failed to fetch page with slug: ${slug}`);
-		}
+    try {
+      const page = await PageApi.getPageBySlug(websiteId, slug);
+      if (!page?.page_config?.json_config) {
+        throw new Error('Configuração da página não encontrada');
+      }
 
-		// A resposta seria algo como { id, slug, name, components: [...] }
-		const pageData = await response.json();
-		return pageData;
-	}
+      const puckData: any = JSON.parse(page.page_config.json_config);
 
-	static async loadComponentsBySlug(slug: string): Promise<Component[]> {
-		// 1) Busca a página
-		const pageData = await this.fetchPageBySlug(slug);
-		// 2) Extrai o array de componentes
-		const components = pageData.components || [];
+      return {
+        root: puckData.root || {
+          type: 'root',
+          props: {
+            title: 'Página',
+            backgroundColor: '#FFFFFF',
+            type: 'root'
+          }
+        },
+        content: puckData.content || [],
+        zones: puckData.zones || {}
+      };
+    } catch (error) {
+      console.error('Erro ao buscar página:', error);
+      throw error;
+    }
+  }
 
-		// 3) Precisamos converter o "props" que vem em string JSON
-		//    para objeto, senão o React não consegue usar { ...props } corretamente.
-		//    Precisamos também tratar recursivamente children, se houver.
-		const parseComponents = (items: any[]): Component[] => {
-			return items.map(item => {
-				let parsedProps = {};
-				try {
-					parsedProps = item.props ? JSON.parse(item.props) : {};
-				} catch (err) {
-					console.warn('Erro ao fazer parse de props:', err);
-				}
+  static async loadComponentsBySlug(slug: string): Promise<any> {
+    try {
+      const pageData = await this.fetchPageBySlug(slug);
+      return pageData;
+    } catch (error) {
+      console.error('Erro ao carregar componentes:', error);
+      throw error;
+    }
+  }
 
-				return {
-					id: item.id,
-					type: item.type,
-					theme: item.theme,
-					props: parsedProps,
-					children: item.children ? parseComponents(item.children) : [],
-				};
-			});
-		};
+  static async saveTemplate(company: string, template: PuckData, token: string) {
+    try {
+      const { data: { data } } = await api.get(`/company/${company}`);
+      const themeID = data.themeId;
 
-		const finalComponents = parseComponents(components);
-		return finalComponents;
-	}
+      const response = await axios.put(
+        `https://walrus-app-hpj92.ondigitalocean.app/templates/${themeID}`,
+        {
+          jsonData: JSON.stringify(template)
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'asaas-access-token': token,
+          },
+        }
+      );
 
-	static async saveTemplate(company: string, template: any, token: string) {
-		// Exemplo de rota que seu backend pode disponibilizar
-		const {
-			data: { data },
-		} = await api.get(`/company/${company}`);
-
-		const themeID = data.themeId;
-
-		const response = await axios.put(
-			`https://walrus-app-hpj92.ondigitalocean.app/templates/${themeID}`,
-			{
-				jsonData: template,
-			},
-			{
-				headers: {
-					'Content-Type': 'application/json',
-					'asaas-access-token': token,
-				},
-			}
-		);
-		console.log({ response });
-
-		// if (!response.ok) {
-		// 	throw new Error('Failed to save template');
-		// }
-	}
+      return response.data;
+    } catch (error) {
+      console.error('Erro ao salvar template:', error);
+      throw error;
+    }
+  }
 }
 
 export default DynamicApi;

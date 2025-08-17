@@ -31,9 +31,9 @@ import { useRouter } from 'next/router';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 const Header = () => {
-	const { checkoutItems } = useCheckoutContext();
+	// const { checkoutItems } = useCheckoutContext();
 	const { headers, loginModal, handleSetLoginModal } = useHeaderContext();
-	const { data: session, status } = useSession();
+	// const { data: session, status } = useSession();
 	const router = useRouter();
 
 	const { menu } = headers;
@@ -96,12 +96,6 @@ const Header = () => {
 					'aria-labelledby': 'basic-button',
 				}}
 			>
-				<BoxTitle>
-					<Typography>
-						Olá, <span>{session?.user?.name?.split(' ').slice(0, 2).join(' ')}</span>
-					</Typography>
-				</BoxTitle>
-
 				<MuiMenuItem onClick={handleAccount}>Minha Conta</MuiMenuItem>
 				<MuiMenuItem onClick={handleSignOut}>
 					<Typography color="error">Sair</Typography>

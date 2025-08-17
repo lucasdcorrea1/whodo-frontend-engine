@@ -1,33 +1,33 @@
-import { Grid, Typography } from '@mui/material';
-
-export interface DynamicComponent {
-	id: number;
-	type: string;
-	props: string;
-	children?: DynamicComponent[] | string;
-	container?: boolean;
-	item?: boolean;
-	spacing?: number;
-	variant?: string;
-}
-
 export interface Component {
-	id: number;
-	type: string;
-	children?: Component[] | string;
+  id: string;
+  type: string;
+  theme?: string;
+  props: Record<string, any>;
+  content?: Component[];
+  items?: Component[];
 }
 
-export interface DynamicComponentProps {
-	xs?: number;
-	sm?: number;
-	md?: number;
-	lg?: number;
-	xl?: number;
-	children?: DynamicComponent[] | string;
+export interface PuckPageData {
+  data: {
+    content: Component[];
+    root: {
+      type: string;
+      props: {
+        title: string;
+        backgroundColor: string;
+        type: string;
+      };
+    };
+    zones: Record<string, any>;
+  };
+  root: {
+    type: string;
+    props: {
+      title: string;
+      backgroundColor: string;
+      type: string;
+    };
+  };
+  content: Component[];
+  zones: Record<string, any>;
 }
-
-export const componentMap: { [key: string]: React.ComponentType<any> } = {
-	MuiTypography: Typography,
-	MuiGrid: Grid,
-	// Add other component types here
-};

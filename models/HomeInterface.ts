@@ -1,26 +1,27 @@
-import { Banner } from './BannerInterface';
-import { SeoData } from './GenericInterface';
 import { Product } from './ProductInterface';
+import { Banner } from './BannerInterface';
 
-export interface HomePage {
-	seo: SeoData;
-	components: any;
-	shopName: string;
-	products: Product[];
-	banners: Banner[];
-}
+export type Theme = 'default' | 'neon' | 'nex';
 
 export interface ComponentConfig {
-	type: string;
-	theme?: Theme;
-	props: {
-		[key: string]: any;
-	};
+  id: string;
+  type: string;
+  theme?: Theme;
+  props: Record<string, any>;
+  content?: ComponentConfig[];
+  items?: ComponentConfig[];
 }
 
-export interface PageConfig {
-	page: string;
-	components: ComponentConfig[];
+export interface SEO {
+  title: string;
+  description: string;
+  keywords: string[];
 }
 
-export type Theme = 'default' | 'neon';
+export interface HomePage {
+  seo: SEO;
+  components: ComponentConfig[];
+  shopName: string;
+  products: Product[];
+  banners: Banner[];
+}
