@@ -11,7 +11,9 @@ import {
 import { ActionBar, Puck } from '@measured/puck';
 import { conf } from '@/components/Brillify/config';
 import { brillifyStyles } from '@/components/Brillify/style';
-import '@measured/puck/puck.css'; 
+import '@measured/puck/puck.css';
+import '@/components/Brillify/config/styles/globalFonts.css';
+import { FontProvider } from '@/components/Brillify/config/providers/FontProvider';
 import { FieldList } from '@/components/fields/FieldList/FieldList';
 import { AccordionProvider, CustomAccordion } from '@/components/fields/AccordeonField/AccordeonField';
 import EditIcon from '@mui/icons-material/Edit';
@@ -112,10 +114,10 @@ const BrillifyEditor: React.FC = () => {
     console.log('Dados do editor atualizados:', response);
     setEditorData(dataWithIds);
   }
-  console.log({editorData})
   return (
     <>
       <Box sx={brillifyStyles.editorArea}>
+        <FontProvider>
         <AccordionProvider>
           <Puck
             config={conf}
@@ -217,6 +219,7 @@ const BrillifyEditor: React.FC = () => {
             ]}
           />
         </AccordionProvider>
+        </FontProvider>
       </Box>
 
       <Snackbar

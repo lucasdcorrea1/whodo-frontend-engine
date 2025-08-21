@@ -59,22 +59,22 @@ const PreviewIndex: React.FC = () => {
 		return <Component key={index} {...processedProps} />;
 	};
 
-	const modalNewsletterDefaultConfig = home.components.find(
-		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'default'
-	);
+	// const modalNewsletterDefaultConfig = home.components.find(
+	// 	(component: any) => component.type === 'ModalNewsletter' && component.theme === 'default'
+	// );
 
-	const modalNewsletterNeonConfig = home.components.find(
-		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
-	);
+	// const modalNewsletterNeonConfig = home.components.find(
+	// 	(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
+	// );
 
 	return (
 		<>
-			{modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+			{/* {modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
-			{modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+			{/* {modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
 			{/* Renderização Dinâmica dos Componentes Excluindo ModalNewsletter */}
-			{home.components
+			{home.content
 				.filter(
 					(component: any) =>
 						component.type !== 'ModalNewsletter' ||

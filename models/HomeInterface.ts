@@ -20,7 +20,8 @@ export interface SEO {
 
 export interface HomePage {
   seo: SEO;
-  components: ComponentConfig[];
+  root: ComponentConfig;
+  content: ComponentConfig[];
   shopName: string;
   products: Product[];
   banners: Banner[];

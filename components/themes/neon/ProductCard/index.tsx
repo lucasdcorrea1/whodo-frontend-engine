@@ -16,7 +16,7 @@ type ProductCardProps = {
 
 const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
-	const { id, name, images, price, priceDiscount, description } = product;
+	const { id, title, images, price, description } = product;
 
 	// Estado para o modal
 	const [modal, setModal] = useState<boolean>(false);
@@ -27,9 +27,9 @@ const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 	const handleAddToCart = () => {
 		addCheckoutItem({
 			id,
-			name,
+			title,
 			src: images.find(image => image.isMain)?.url || '',
-			price: priceDiscount || price,
+			price,
 			quantity: 1,
 		});
 		handleCloseModal();
@@ -49,16 +49,16 @@ const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 						<Grid item xs={12} sm={6}>
 							<MuiContainer>
 								<Box width="100%" position="relative" height={300}>
-									<MuiImage src={images.find(image => image.isMain)?.url || ''} alt={name} layout="fill" objectFit="contain" />
+									<MuiImage src={images.find(image => image.isMain)?.url || ''} alt={title} layout="fill" objectFit="contain" />
 								</Box>
 							</MuiContainer>
 						</Grid>
 						<Grid item xs={12} sm={6}>
 							<Typography variant="h5" fontWeight={700}>
-								{name}
+								{title}
 							</Typography>
 							<Typography variant="subtitle1" color="primary" fontWeight={700}>
-								{toMoney(priceDiscount || price)}
+								{toMoney(price)}
 							</Typography>
 							<Typography variant="body2" color="text.secondary">
 								{description}
@@ -87,7 +87,7 @@ const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 							<Grid item xs={12} sm={4} display="flex" justifyContent="center" alignItems="center">
 								<MuiContainer>
 									<Box width="100%" position="relative" height={150}>
-										<MuiImage src={images.find(image => image.isMain)?.url || ''} alt={name} layout="fill" objectFit="contain" />
+										<MuiImage src={images.find(image => image.isMain)?.url || ''} alt={title} layout="fill" objectFit="contain" />
 									</Box>
 								</MuiContainer>
 							</Grid>
@@ -95,13 +95,13 @@ const ProductCard = ({ product, buttonText }: ProductCardProps) => {
 							{/* Coluna de informações */}
 							<Grid item xs={12} sm={8}>
 								<TitleProduct variant="body1" gutterBottom>
-									{name}
+									{title}
 								</TitleProduct>
 
 								<ProductPrice>
-									{priceDiscount && <PriceDiscountProduct variant="body2">{toMoney(price)}</PriceDiscountProduct>}
+									{/* {priceDiscount && <PriceDiscountProduct variant="body2">{toMoney(price)}</PriceDiscountProduct>} */}
 									<PriceProduct variant="subtitle1" fontWeight="bold" color="primary">
-										{toMoney(priceDiscount || price)}
+										{toMoney(price)}
 									</PriceProduct>
 								</ProductPrice>
 

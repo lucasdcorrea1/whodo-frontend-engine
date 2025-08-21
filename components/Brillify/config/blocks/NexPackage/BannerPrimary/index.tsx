@@ -22,6 +22,9 @@ export type BannerPrimaryProps = WithLayout<{
 const BannerPrimaryComponent = ({ url, title, subtitle, button, fullWidth, height, borderRadius }: BannerPrimaryProps) => {
   // Verifica se é cor ou imagem
   const isColor = url && /^#([0-9a-f]{3}){1,2}$/i.test(url);
+
+  console.log(url);
+
   return (
     <Box
       sx={{
@@ -41,7 +44,7 @@ const BannerPrimaryComponent = ({ url, title, subtitle, button, fullWidth, heigh
           left: 0,
           width: "100%",
           height: "100%",
-          backgroundImage: isColor ? undefined : `url(${url})`,
+          backgroundImage: isColor ? undefined : `url('${url}')`,
           backgroundColor: isColor ? url : undefined,
           backgroundSize: "cover",
           backgroundPosition: "center"
@@ -60,7 +63,7 @@ const BannerPrimaryComponent = ({ url, title, subtitle, button, fullWidth, heigh
           color: "white",
           p: 4,
           zIndex: 1,
-          backgroundColor: "rgba(0,0,0,0.4)"
+          // backgroundColor: "rgba(0,0,0,0.4)"
         }}
       >
         <Box sx={{ maxWidth: "800px", mx: "auto" }}>

@@ -21,7 +21,16 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       description: '',
       keywords: [],
     },
-    components: [],
+    root: {
+      type: 'root',
+      id: 'root',
+      props: {
+        title: '',
+        backgroundColor: '#FFFFFF',
+        type: 'root'
+      }
+    },
+    content: [],
     shopName: '',
     products: [],
     banners: [],

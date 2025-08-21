@@ -1,6 +1,6 @@
 import React from 'react';
 import { Grid as MuiGrid, Box } from '@mui/material';
-import RenderBlocks from '@/components/RenderBlocks';
+// import RenderBlocks from '@/components/RenderBlocks';
 
 interface GridProps {
   columns?: number;
@@ -15,9 +15,9 @@ const Grid: React.FC<GridProps> = ({ columns = 12, spacing = 2, children = [], s
     if (!child) return null;
 
     // Se for um array de blocos, usa o RenderBlocks
-    if (Array.isArray(child)) {
-      return <RenderBlocks blocks={child} />;
-    }
+    // if (Array.isArray(child)) {
+    //   return <RenderBlocks blocks={child} />;
+    // }
 
     // Se for um objeto com type e props, é um componente do nosso sistema
     if (child.type && child.props) {

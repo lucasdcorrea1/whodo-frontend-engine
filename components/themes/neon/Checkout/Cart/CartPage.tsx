@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
 import {
 	Box,
@@ -66,7 +66,7 @@ const CartPage = () => {
 		setSelectedIndex(index);
 	};
 
-	const validateCep = (inputCep: string) => {
+	const validateCep = useCallback((inputCep: string) => {
 		const valid = /^\d{8}$/.test(inputCep);
 
 		if (valid) {
@@ -95,12 +95,12 @@ const CartPage = () => {
 				}
 			});
 		}
-	};
+	}, [fetchZipcode, showAlert]);
 
 	// Monitorar mudanças no CEP e validar
 	useEffect(() => {
 		validateCep(cartCheckout.address.cep);
-	}, [cartCheckout.address.cep]);
+	}, [cartCheckout.address.cep, validateCep]);
 
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
@@ -208,7 +208,7 @@ const CartPage = () => {
 				stage: checkoutStage,
 			};
 		});
-	}, []);
+	}, [checkoutCheckout, checkoutAddress, checkoutItems, checkoutStage]);
 
 	return (
 		<MuiContainer>
@@ -227,7 +227,7 @@ const CartPage = () => {
 										maxHeight={150}
 										id={product.id}
 										src={product.src}
-										title={product.name}
+										title={product.title}
 										price={product.price}
 									/>
 								))}
@@ -236,7 +236,7 @@ const CartPage = () => {
 					) : (
 						<Paper elevation={0}>
 							{checkoutItems.map(product => (
-								<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.name} price={product.price} />
+								<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.title} price={product.price} />
 							))}
 						</Paper>
 					)}

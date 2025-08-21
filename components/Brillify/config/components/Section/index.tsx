@@ -7,14 +7,17 @@ export type SectionProps = {
   children: ReactNode;
   maxWidth?: string;
   style?: CSSProperties;
+  justifyContent?: "start" | "center" | "end";
 };
 
 export const Section = forwardRef<HTMLDivElement, SectionProps>(
-  ({ children, className, maxWidth = "1480px", style = {} }, ref) => {
+  ({ children, className, maxWidth = "1480px", style = {}, justifyContent = "center" }, ref) => {
     return (
       <MuiSection
         style={{
           ...style,
+          display: "flex",
+          justifyContent,
         }}
         ref={ref}
       >
@@ -25,3 +28,5 @@ export const Section = forwardRef<HTMLDivElement, SectionProps>(
     );
   }
 );
+
+Section.displayName = 'Section';

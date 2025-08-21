@@ -40,7 +40,7 @@ export const RowInternal: ComponentConfig<RowProps> = {
   
   render: ({ gap, numRows, items: Items, content: Content, puck }) => {
     return (
-      <Section>
+      <Section style={{ display: "flex", justifyContent: "center" }}>
         <Items
           style={{
             display: "grid",

@@ -26,7 +26,16 @@ export const PreviewProvider: React.FC<{ children: ReactNode }> = ({ children })
 			description: '',
 			keywords: [],
 		},
-		components: [],
+		root: {
+			id: 'root',
+			type: 'root',
+			props: {
+				title: '',
+				backgroundColor: '#FFFFFF',
+				type: 'root'
+			}
+		},
+		content: [],
 		shopName: '',
 		products: [],
 		banners: [],

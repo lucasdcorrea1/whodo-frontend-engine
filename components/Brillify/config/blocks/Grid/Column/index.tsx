@@ -7,6 +7,7 @@ export type ColumnProps = {
   numColumns: number;
   gap: number;
   items: Slot;
+  justifyContent: "start" | "center" | "end";
   content: Slot;
 };
 
@@ -19,6 +20,15 @@ export const ColumnInternal: ComponentConfig<ColumnProps> = {
       min: 1,
       max: 12,
     },
+    justifyContent: {
+      label: "Alinhamento",
+      type: "radio",
+      options: [
+        { label: "Start", value: "start" },
+        { label: "Center", value: "center" },
+        { label: "End", value: "end" },
+      ],
+    },
     gap: {
       label: "Espaçamento",
       type: "number",
@@ -28,19 +38,21 @@ export const ColumnInternal: ComponentConfig<ColumnProps> = {
       type: "slot",
     },
     content: {
-      type: "slot"
-    }
+      type: "slot",
+    },
+    
   },
   defaultProps: {
     numColumns: 4,
     gap: 24,
     items: [],
-    content: []
+    content: [],
+    justifyContent: "center",
   },
-  
-  render: ({ gap, numColumns, items: Items, content: Content, puck }) => {
+
+  render: ({ gap, numColumns, items: Items, content: Content, puck, justifyContent }) => {
     return (
-      <Section>
+      <Section style={{ display: "flex", justifyContent }}>
         <Items
           style={{
             display: "grid",

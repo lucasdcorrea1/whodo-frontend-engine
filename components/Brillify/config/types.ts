@@ -15,24 +15,36 @@ import { BannerPrimaryProps } from "./blocks/NexPackage/BannerPrimary";
 import { ContentInfoProps } from "./blocks/NexPackage/ContentInfo";
 import { ScrollingBannerProps } from "./blocks/NexPackage/ScrollingBanner";
 import { CarouselDefaultProps } from "./blocks/NexPackage/CarouselDefault";
+import { CardsProps } from "./blocks/Cards";
+import { ScrollBannerProps } from "./blocks/ScrollBanner";
 
 export type Props = {
-  // Button: ButtonPr ops;
-  // Card: CardProps;
+  Button: ButtonProps;
   Grid: GridProps;
-  // Hero: HeroProps;
   Heading: HeadingProps;
   Container: ContainerProps;
+  Text: TextProps;
+  Space: SpaceProps;
+  Column: any;
+  Row: any;
+  Stack: any;
+  Cards: CardsProps;
+  BannerVideo: BannerVideoProps;
+  BannerPrimary: BannerPrimaryProps;
+  ScrollingBanner: ScrollingBannerProps;
+  ScrollBanner: ScrollBannerProps;
+  // Removidos temporariamente para debug:
+  // Card: CardProps;
+  // Hero: HeroProps;
   // Logos: LogosProps;
   // Stats: StatsProps;
   // Template: TemplateProps;
-  Text: TextProps;
-  Space: SpaceProps;
   // BannerVideo: BannerVideoProps;
   // BannerPrimary: BannerPrimaryProps;
   // ContentInfo: ContentInfoProps;
   // ScrollingBanner: ScrollingBannerProps;
   // CarouselDefault: CarouselDefaultProps;
+  // ScrollBanner: ScrollBannerProps;
 } & DefaultComponentProps;
 
 export type ComponentType<T> = {

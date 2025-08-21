@@ -1,0 +1,27 @@
+/* Importa a fonte Public Sans do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Define a variável CSS para Public Sans */
+  --font-public-sans: 'Public Sans';
+}
+
+/* Garante que a fonte esteja disponível para o editor */
+.puck-editor {
+  font-family: var(--font-public-sans), sans-serif;
+}
+
+/* Aplica a fonte aos componentes do editor */
+.puck-editor [data-rfd-draggable-context-id] {
+  font-family: inherit;
+}
+
+/* Garante que os componentes de texto usem a fonte correta */
+.puck-editor [data-puck-component="Text"] {
+  font-family: var(--font-public-sans), sans-serif;
+}
+
+/* Estilos para o preview */
+.puck-preview [data-puck-component="Text"] {
+  font-family: var(--font-public-sans), sans-serif;
+}

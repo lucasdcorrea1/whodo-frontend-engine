@@ -26,7 +26,7 @@ const Orders = () => {
 				setOrders(res || []);
 			})
 			.finally(() => setLoading(false));
-	}, []);
+	}, [getOrders, orders.length, setLoading]);
 
 	if (orders.length === 0) {
 		return (

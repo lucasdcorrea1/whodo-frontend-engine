@@ -3,11 +3,8 @@ import React, { useState, useCallback } from 'react';
 
 import { useHomeContext } from '@/contexts/HomeContext';
 
-import ModalNewsletterDefault from '@/components/themes/default/ModalNewsletter';
-import ModalNewsletterNeon from '@/components/themes/neon/ModalNewsletter';
 import { ComponentConfig, Theme } from '@/models/HomeInterface';
 import componentsMap from '@/components/componentsMap';
-import RenderBlocks from '@/components/RenderBlocks';
 import { Render } from "@measured/puck";
 import { conf } from '@/components/Brillify/config';
 
@@ -63,18 +60,42 @@ const HomeIndex: React.FC = () => {
 		return <Component key={index} {...processedProps} />;
 	};
 
-	const modalNewsletterDefaultConfig = home.components.find(
-		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'default'
-	);
+	// const modalNewsletterDefaultConfig = home.components.find(
+	// 	(component: any) => component.type === 'ModalNewsletter' && component.theme === 'default'
+	// );
 
-	const modalNewsletterNeonConfig = home.components.find(
-		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
-	);
+	// const modalNewsletterNeonConfig = home.components.find(
+	// 	(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
+	// );
 
 	console.log({ home })
+	console.log('Components:', home.content)
+
+	// Filtrar apenas componentes que existem na configuração do Puck
+	const validComponents = home.content?.filter((component: any) => {
+		const isValid = conf.components[component.type as keyof typeof conf.components];
+		if (!isValid) {
+			console.warn(`Componente não encontrado na configuração do Puck: ${component.type}`);
+		}
+		return isValid;
+	}) || [];
+
+	// Transformar dados do home para o formato esperado pelo Puck
+	const puckData = {
+		root: home.root,
+		content: validComponents.map((component: any, index: number) => ({
+			type: component.type,
+			props: {
+				id: component.id || `component-${index}`,
+				...component.props
+			}
+		})),
+		zones: {}
+	};
+
 	return (
 		<>
-			<Render config={conf} data={home}/>
+			<Render config={conf} data={puckData}/>
 			{/* {modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
 			{/* {modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}

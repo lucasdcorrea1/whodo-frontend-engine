@@ -35,6 +35,8 @@ export const MuiTypographyTitle = styled(Typography)`
 
 export const MuiTypography = styled(Typography)`
 	color: #aeb4be;
+	white-space: normal;
+	line-break: anywhere;
 `;
 
 export const MuiBox = styled(Box)`

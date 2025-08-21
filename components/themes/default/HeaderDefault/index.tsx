@@ -111,14 +111,18 @@ const Header = () => {
 								}}
 								alt="banner"
 								height={60}
-								width={90}
-								src="/assets/images/banners/nex/logo.png"
+								style={{
+									transform: 'rotate(90deg)',
+								}}
+								width={60}
+								src="https://whodo-bucket-s3.s3.amazonaws.com/images/1743202208147726719_brillify.png"
+								// src="/assets/images/banners/nex/logo.png"
 							/>
 							{/* <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'start', justifyContent: 'start' }}>
 								<Typography variant="h6" fontWeight={600}>Nexdrones</Typography>
 							</Box> */}
 						</MuiGrid>
-						<MuiGrid item xs={6} justifyContent="start">
+						<MuiGrid item xs={6} justifyContent="center">
 							<MenuDefault menu={menu} />
 						</MuiGrid>
 						{/* <MuiGrid item xs={5} justifyContent="end">
@@ -140,7 +144,7 @@ const Header = () => {
 					<MuiGridContainer container>
 						<MuiGrid item xs={5}>
 							<MuiButton onClick={openDrawer}>
-								<Menu fontSize="medium" />
+								<Menu fontSize="medium" color="primary" />
 							</MuiButton>
 							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={menu} />
 						</MuiGrid>
@@ -149,22 +153,22 @@ const Header = () => {
 								alt="banner"
 								height={60}
 								width={60}
-								src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
+								src="https://whodo-bucket-s3.s3.amazonaws.com/images/1743202208147726719_brillify.png"
 							/>
 						</MuiGrid>
-						{/* <MuiGrid item xs={5} justifyContent="end">
+						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={handleSearch}>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
-							<MuiButton onClick={openLoginModal}>
+							{/* <MuiButton onClick={openLoginModal}>
 								{status === 'authenticated' ? <MuiAvatar src={''} /> : <PersonOutline fontSize="medium" />}
-							</MuiButton>
-							<MuiButton onClick={openDrawerCart}>
+							</MuiButton> */}
+							{/* <MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={checkoutItems.length} color="primary">
 									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
-							</MuiButton>
-						</MuiGrid> */}
+							</MuiButton> */}
+						</MuiGrid>
 					</MuiGridContainer>
 				)}
 			</MuiContainer>

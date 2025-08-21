@@ -4,7 +4,8 @@ import { AutoField, Button, createUsePuck, FieldLabel, walkTree } from "@measure
 import { ComponentConfig, ComponentDataOptionalId, Slot } from "@measured/puck";
 import { withLayout } from "../../components/Layout";
 // import { generateId } from "@measured/puck/lib/generate-id";
-import { componentKey } from "../../index";
+// Chave única para identificar componentes no localStorage
+const componentKey = "brillify-components";
 import { type Props } from "../../types";
 import TemplateComponent, { TemplateProps } from "./Template";
 
@@ -136,7 +137,7 @@ export const TemplateInternal: ComponentConfig<TemplateProps> = {
         data: [
           await createComponent("Heading", {
             text: "Template example.",
-            size: "h1",
+            variant: "h1",
           }),
           await createComponent("Text", {
             text: "This component uses the slots API. Try changing template, or saving a new one via the template field.",
@@ -159,7 +160,7 @@ export const TemplateInternal: ComponentConfig<TemplateProps> = {
                   }),
                   await createComponent("Heading", {
                     text: "Template example",
-                    size: "h1",
+                    variant: "h1",
                   }),
                   await createComponent("Text", {
                     text: "Dynamically create components using the new slots API.",
@@ -168,7 +169,7 @@ export const TemplateInternal: ComponentConfig<TemplateProps> = {
                     size: "16px",
                   }),
                   await createComponent("Button", {
-                    variant: "secondary",
+                    variant: "contained",
                     label: "Learn more",
                   }),
                   await createComponent("Space", {

@@ -30,4 +30,4 @@ const TypographyFieldWrapper = ({
   );
 };
 
-export default React.memo(TypographyFieldWrapper); 
+export default TypographyFieldWrapper; 

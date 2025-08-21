@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, TextField, Typography } from '@mui/material';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
@@ -21,10 +21,10 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 		setLocalAddress(prev => ({ ...prev, [field]: value }));
 	};
 
-	const areRequiredFieldsFilled = () => {
+	const areRequiredFieldsFilled = useCallback(() => {
 		const requiredFields: Array<keyof AddressInterface> = ['responsabily', 'cep', 'address', 'number', 'district', 'city', 'state'];
 		return requiredFields.every(field => (localAddress[field]?.toString().trim() ?? '') !== '');
-	};
+	}, [localAddress]);
 
 	const handleSaveAddress = () => {
 		if (!areRequiredFieldsFilled()) {
@@ -65,11 +65,11 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 
 	useEffect(() => {
 		setIsSaveEnabled(areRequiredFieldsFilled());
-	}, [localAddress]);
+	}, [localAddress, areRequiredFieldsFilled]);
 
 	useEffect(() => {
 		if (open && !isEdit) setLocalAddress(initialStateAddressInterface);
-	}, [open]);
+	}, [open, isEdit]);
 	return (
 		<Dialog open={open} onClose={onClose}>
 			<DialogTitle>

@@ -37,7 +37,7 @@ const Carousel = ({ loading }: CarouselProps) => {
 		fetchBanners().then(res => {
 			setBanners(res);
 		});
-	}, []);
+	}, [fetchBanners]);
 
 	return (
 		<>

@@ -2,7 +2,9 @@ import { ComponentConfig } from "@measured/puck";
 import { Section } from "../../components/Section";
 import { WithLayout, withLayout } from "../../components/Layout";
 import { TypographyConfig } from "./customfield/TypographyField";
-import TypographyFieldWrapper from "./customfield/TypographyFieldWrapper";
+import TypographyField from "./customfield/TypographyField";
+import { CustomAccordion } from "../../../../fields/AccordeonField/AccordeonField";
+import { TextFields } from "@mui/icons-material";
 
 export type TextProps = WithLayout<{
   typography: TypographyConfig;
@@ -21,7 +23,15 @@ const TextInner: ComponentConfig<TextProps> = {
     typography: {
       type: "custom",
       label: "Tipografia",
-      render: TypographyFieldWrapper,
+      render: ({ onChange, value }) => (
+        <CustomAccordion
+          label="Tipografia"
+          icon={<TextFields />}
+          panelId={`panel-typography`}
+        >
+          <TypographyField onChange={onChange} value={value} />
+        </CustomAccordion>
+      ),
     },
     maxWidth: {
       type: "text",

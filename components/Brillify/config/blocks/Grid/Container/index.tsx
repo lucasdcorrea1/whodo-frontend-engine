@@ -6,6 +6,7 @@ import { WithLayout, withLayout } from "../../../components/Layout";
 
 export type ContainerProps = WithLayout<{
   justifyContent: "start" | "center" | "end";
+  alignItems: "start" | "center" | "end";
   // direction: "row" | "column";
   gap: number;
   wrap: "wrap" | "nowrap";
@@ -32,6 +33,15 @@ const ContainerInternal: ComponentConfig<ContainerProps> = {
         { label: "End", value: "end" },
       ],
     },
+    alignItems: {
+      label: "Align Items",
+      type: "radio",
+      options: [
+        { label: "Start", value: "start" },
+        { label: "Center", value: "center" },
+        { label: "End", value: "end" },
+      ],
+    },
     gap: {
       label: "Gap",
       type: "number",
@@ -51,6 +61,7 @@ const ContainerInternal: ComponentConfig<ContainerProps> = {
   },
   defaultProps: {
     justifyContent: "start",
+    alignItems: "start",
     // direction: "row",
     gap: 24,
     wrap: "wrap",
@@ -59,7 +70,7 @@ const ContainerInternal: ComponentConfig<ContainerProps> = {
     },
     items: [],
   },
-  render: ({ justifyContent, gap, wrap, items: Items }) => {
+  render: ({ justifyContent, alignItems, gap, wrap, items: Items }) => {
     return (
       <Section>
         <Items
@@ -67,10 +78,8 @@ const ContainerInternal: ComponentConfig<ContainerProps> = {
             display: "flex",
             width: "auto",
             justifyContent,
-            // flexDirection: direction,
+            alignItems,
             gap,
-            // flex: 1,
-            // flexWrap: wrap,
           }}
           disallow={["Hero", "Stats"]}
         />

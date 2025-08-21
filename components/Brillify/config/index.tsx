@@ -18,6 +18,8 @@ import { CarouselDefault } from "./blocks/NexPackage/CarouselDefault";
 import { Column } from "./blocks/Grid/Column";
 import { Row } from "./blocks/Grid/Row";
 import { Stack } from "./blocks/Grid/Stack";
+import { Cards } from "./blocks/Cards";
+import { ScrollBanner } from "./blocks/ScrollBanner";
 import { Root } from "./root";
 import { Props } from "./types";
 
@@ -26,7 +28,7 @@ const config = {
   categories: {
     layout: {
       title: "Básico",
-      components: ["Grid", "Container", "Column", "Row", "Space", "Stack"]
+      components: ["Grid", "Container", "Column", "Row", "Space", "Stack", "Button"]
     },
     typography: {
       title: "Tipografia",
@@ -48,7 +50,12 @@ const config = {
     banners: {
       title: "Banners",
       defaultExpanded: false,
-      components: ["BannerVideo", "BannerPrimary", "ScrollingBanner"]
+      components: ["BannerVideo", "BannerPrimary", "ScrollingBanner", "ScrollBanner"]
+    },
+    content: {
+      title: "Conteúdo",
+      defaultExpanded: false,
+      components: ["Cards"]
     },
     // content: {
     //   title: "Conteúdo",
@@ -67,13 +74,33 @@ const config = {
     Container,
     Heading,
     Space,
-    BannerVideo,
-    BannerPrimary,
-    ScrollingBanner,
     Column,
     Row,
     Stack,
+    Button,
+    Cards,
+    BannerVideo,
+    BannerPrimary,
+    ScrollingBanner,
+    ScrollBanner,
+    // Card,
+    // Hero,
+    // Logos,
+    // Stats,
+    // Template,
+    // ContentInfo,
+    // CarouselDefault,
   }
 } as Config<Props>;
 
+// Debug: verificar componentes undefined
+Object.entries(config.components).forEach(([name, component]) => {
+  if (!component) {
+    console.error(`Componente ${name} está undefined!`);
+  }
+});
+
 export { config as conf };
+
+// Chave única para identificar componentes no localStorage
+export const componentKey = "brillify-components";

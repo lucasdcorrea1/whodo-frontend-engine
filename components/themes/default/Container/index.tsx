@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import { Droppable, Draggable } from 'react-beautiful-dnd';
-import RenderBlocks from '@/components/RenderBlocks';
+// import RenderBlocks from '@/components/RenderBlocks';
 
 interface ContainerProps {
   id: string;
@@ -76,7 +76,7 @@ const Container: React.FC<ContainerProps> = ({
                       transition: 'transform 0.2s'
                     }}
                   >
-                    <RenderBlocks blocks={[child]} />
+                    {/* <RenderBlocks blocks={[child]} /> */}
                   </Box>
                 )}
               </Draggable>

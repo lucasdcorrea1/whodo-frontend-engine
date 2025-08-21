@@ -86,6 +86,7 @@ const ColorField: React.FC<ColorFieldProps> = ({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newColor = e.target.value;
+    setColor(newColor); // Atualiza imediatamente para melhor UX
     if (isValidHexColor(newColor)) {
       handleColorChange(newColor);
     }
@@ -237,22 +238,21 @@ const ColorField: React.FC<ColorFieldProps> = ({
 
             {/* Seletor de cor nativo */}
             <Box sx={{ mt: 2 }}>
-              <Input
+              <input
                 type="color"
                 value={color}
                 onChange={(e) => handleColorChange(e.target.value)}
-                sx={{
+                onInput={(e) => {
+                  const target = e.target as HTMLInputElement;
+                  setColor(target.value);
+                }}
+                style={{
                   width: "100%",
-                  height: 40,
-                  p: 0,
+                  height: "40px",
+                  padding: 0,
                   border: "none",
-                  "&::-webkit-color-swatch-wrapper": {
-                    p: 0,
-                  },
-                  "&::-webkit-color-swatch": {
-                    border: "none",
-                    borderRadius: 1,
-                  },
+                  borderRadius: "4px",
+                  cursor: "pointer",
                 }}
               />
             </Box>

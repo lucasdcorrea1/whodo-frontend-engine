@@ -2,8 +2,8 @@
 
 import React, { ReactNode } from 'react';
 import { StoreThemeProvider } from './ThemeProvider';
-import DynamicIndex from '../Dynamic/DynamicIndex';
-import { DynamicProvider as DynamicProviderContext } from '@/contexts/DynamicContext';
+// import DynamicIndex from '../Dynamic/DynamicIndex';
+// import { DynamicProvider as DynamicProviderContext } from '@/contexts/DynamicContext';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
@@ -14,11 +14,12 @@ interface DynamicProviderProps {
 const DynamicProvider: React.FC<DynamicProviderProps> = () => {
 	return (
 		<StoreThemeProvider>
-			<DynamicProviderContext>
-				<DndProvider backend={HTML5Backend}>
+			<></>
+			{/* <DynamicProviderContext> */}
+				{/* <DndProvider backend={HTML5Backend}>
 					<DynamicIndex />
-				</DndProvider>
-			</DynamicProviderContext>
+				</DndProvider> */}
+			{/* </DynamicProviderContext> */}
 		</StoreThemeProvider>
 	);
 };

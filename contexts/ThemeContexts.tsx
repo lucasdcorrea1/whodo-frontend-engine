@@ -12,7 +12,13 @@ interface ThemeContextType {
 	fetchTheme: () => void;
 }
 
-export const ThemeContext = createContext({ theme: 'black' });
+export const ThemeContext = createContext<ThemeContextType>({
+	theme: 'black',
+	themeJson: {},
+	setTheme: () => {},
+	toggleTheme: () => {},
+	fetchTheme: () => {},
+});
 interface ThemeProviderProps {
 	children: ReactNode;
 }
@@ -78,7 +84,6 @@ export const blackTheme: ThemeOptions = {
 export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children }) => {
 	const [theme, setTheme] = useState<string>('default');
 	const [themeJson, setThemeJson] = useState<ThemeOptions>({});
-	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
 
 	const toggleTheme = () => {
 		setTheme(currentTheme => (currentTheme === 'default' ? 'newage' : 'default'));

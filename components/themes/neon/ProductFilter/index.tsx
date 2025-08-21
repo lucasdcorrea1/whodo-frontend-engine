@@ -50,7 +50,7 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 
 	useEffect(() => {
 		fetchCategories();
-	}, []);
+	}, [fetchCategories]);
 
 	const handleCategoryPages = (category: string) => {
 		router.push(`/categoria/${category}`);

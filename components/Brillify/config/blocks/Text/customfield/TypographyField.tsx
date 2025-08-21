@@ -15,6 +15,7 @@ import {
   FormatAlignJustify,
 } from "@mui/icons-material";
 import ColorField from "./ColorField";
+import { useFontManager, FontReference } from "./FontManager";
 
 type TypographyFieldProps = {
   onChange: (value: TypographyConfig) => void;
@@ -27,6 +28,7 @@ export type TypographyConfig = {
   size: string;
   color: string;
   align: "left" | "center" | "right" | "justify";
+  fontReference?: FontReference; // Referência completa da fonte para serialização
 };
 
 const defaultValue: TypographyConfig = {
@@ -37,18 +39,7 @@ const defaultValue: TypographyConfig = {
   align: "left",
 };
 
-const fontFamilyOptions = [
-  { value: "Hero Section", label: "Hero Section" },
-  { value: "Roboto", label: "Roboto" },
-  { value: "Open Sans", label: "Open Sans" },
-  { value: "Montserrat", label: "Montserrat" },
-  { value: "Lato", label: "Lato" },
-  { value: "Poppins", label: "Poppins" },
-  { value: "Inter", label: "Inter" },
-  { value: "Playfair Display", label: "Playfair Display" },
-  { value: "Source Sans Pro", label: "Source Sans Pro" },
-  { value: "Raleway", label: "Raleway" },
-];
+// Removido: agora usamos o FontManager para obter as opções de fonte
 
 const fontWeightOptions = [
   "Light",
@@ -77,33 +68,51 @@ const TypographyField = React.memo(({
   onChange,
   value = defaultValue,
 }: TypographyFieldProps) => {
+  const fontManager = useFontManager();
+  
   const handleChange = useCallback((field: keyof TypographyConfig, newValue: string) => {
-    onChange({
+    const updatedValue = {
       ...value,
       [field]: newValue,
-    });
-  }, [onChange, value]);
+    };
 
-  const fontFamilySelect = useMemo(() => (
-    <FormControl fullWidth size="small">
-      <InputLabel>Família da Fonte</InputLabel>
-      <Select
-        value={value.fontFamily}
-        label="Família da Fonte"
-        onChange={(e) => handleChange("fontFamily", e.target.value)}
-      >
-        {fontFamilyOptions.map((font) => (
-          <MenuItem
-            key={font.value}
-            value={font.value}
-            sx={{ fontFamily: font.value }}
-          >
-            {font.label}
-          </MenuItem>
-        ))}
-      </Select>
-    </FormControl>
-  ), [value.fontFamily, handleChange]);
+    // Se mudou a fonte, cria/atualiza a referência
+    if (field === 'fontFamily') {
+      updatedValue.fontReference = fontManager.createFontReference(newValue);
+      // Injeta a fonte para drag and drop se necessário
+      fontManager.injectFontForDragDrop(newValue);
+    }
+
+    onChange(updatedValue);
+  }, [onChange, value, fontManager]);
+
+  const fontFamilySelect = useMemo(() => {
+    const fontOptions = fontManager.getAllFonts();
+    
+    return (
+      <FormControl fullWidth size="small">
+        <InputLabel>Família da Fonte</InputLabel>
+        <Select
+          value={value.fontFamily}
+          label="Família da Fonte"
+          onChange={(e) => handleChange("fontFamily", e.target.value)}
+        >
+          {fontOptions.map((font) => (
+            <MenuItem
+              key={font.value}
+              value={font.value}
+              sx={{ 
+                fontFamily: fontManager.getFontCSSValue(font.value),
+                fontDisplay: 'swap'
+              }}
+            >
+              {font.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    );
+  }, [value.fontFamily, handleChange, fontManager]);
 
   const weightSelect = useMemo(() => (
     <FormControl fullWidth size="small">
