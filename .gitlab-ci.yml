@@ -4,6 +4,8 @@ variables:
   DOCKER_TLS_CERTDIR: ""
   DOCKER_IMAGE_SHA: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   DOCKER_IMAGE_BRANCH: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
+  BUILD_CONTEXT: "."                 # mude para "frontend" ou "apps/web" se preciso
+  DOCKERFILE: "Dockerfile"           # mude para "frontend/Dockerfile" se preferir
 
 build_and_push:
   stage: build
@@ -12,8 +14,14 @@ build_and_push:
     - name: docker:24.0.5-dind
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    # DEBUG: mostre onde estamos e o que existe
+    - pwd && ls -la
+    - echo "Listing $BUILD_CONTEXT" && ls -la "$BUILD_CONTEXT"
   script:
-    - docker build -t "$DOCKER_IMAGE_SHA" -t "$DOCKER_IMAGE_BRANCH" -t "$CI_REGISTRY_IMAGE:latest" .
+    # Falhe cedo se o Dockerfile não existir
+    - test -f "$BUILD_CONTEXT/$DOCKERFILE" || (echo "Dockerfile não encontrado em $BUILD_CONTEXT/$DOCKERFILE" && exit 1)
+    # Build (passe o Dockerfile e o contexto corretos)
+    - docker build -f "$BUILD_CONTEXT/$DOCKERFILE" -t "$DOCKER_IMAGE_SHA" -t "$DOCKER_IMAGE_BRANCH" -t "$CI_REGISTRY_IMAGE:latest" "$BUILD_CONTEXT"
     - docker push "$DOCKER_IMAGE_SHA"
     - docker push "$DOCKER_IMAGE_BRANCH"
     - |
