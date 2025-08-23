@@ -325,7 +325,7 @@ const IconField = ({ value = "", onChange, label }: IconFieldProps) => {
           </Typography>
           {searchTerm && (
             <Typography variant="body2" color="primary">
-              Pesquisando por: "{searchTerm}"
+              Pesquisando por: &quot;{searchTerm}&quot;
             </Typography>
           )}
         </Box>
