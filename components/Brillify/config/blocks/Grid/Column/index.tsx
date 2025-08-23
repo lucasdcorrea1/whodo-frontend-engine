@@ -50,16 +50,32 @@ export const ColumnInternal: ComponentConfig<ColumnProps> = {
     justifyContent: "center",
   },
 
+  
   render: ({ gap, numColumns, items: Items, content: Content, puck, justifyContent }) => {
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    React.useEffect(() => {
+      const checkMobile = () => {
+        setIsMobile(window.innerWidth <= 768);
+      };
+
+      checkMobile();
+      window.addEventListener('resize', checkMobile);
+
+      return () => {
+        window.removeEventListener('resize', checkMobile);
+      };
+    }, []);
+
     return (
       <Section style={{ display: "flex", justifyContent }}>
         <Items
           style={{
-            display: "grid",
-            flexDirection: "column",
+            display: isMobile ? "flex" : "grid",
+            flexDirection: isMobile ? "column" : "row",
             width: "auto",
             gap,
-            gridTemplateColumns: `repeat(${numColumns}, 1fr)`,
+            ...(isMobile ? {} : { gridTemplateColumns: `repeat(${numColumns}, 1fr)` }),
           }}
         />
       </Section>

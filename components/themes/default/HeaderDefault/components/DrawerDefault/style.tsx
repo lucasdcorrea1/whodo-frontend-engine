@@ -54,7 +54,7 @@ export const MuiTypographyFinalItem = styled('p')`
 	cursor: pointer;
 	padding: 0 16px;
 	margin: 4px 0 0 0;
-	color: rgba(0, 0, 0, 0.8);
+	color: ${({ theme }) => theme.palette.primary.main};
 	height: 38px;
 	align-items: center;
 	display: flex;
@@ -128,13 +128,13 @@ export const MaterialUISwitch = styled(Switch)`
 
 				& + .MuiSwitch-track {
 					opacity: 1;
-					background-color: ${({ theme }) => (theme.palette.mode === 'dark' ? '#8796A5' : '#aab4be')};
+					background-color: ${({ theme }) => theme.palette.primary.main};
 				}
 			}
 		}
 	}
 	& .MuiSwitch-thumb {
-		background-color: ${({ theme }) => (theme.palette.mode === 'dark' ? '#003892' : '#001e3c')};
+		background-color: ${({ theme }) => theme.palette.primary.main};
 
 		width: 32px;
 		height: 32px;
@@ -154,7 +154,7 @@ export const MaterialUISwitch = styled(Switch)`
 
 	& .MuiSwitch-track {
 		opacity: 1;
-		background-color: ${({ theme }) => (theme.palette.mode === 'dark' ? '#8796A5' : '#aab4be')};
+		background-color: ${({ theme }) => theme.palette.primary.main};
 		border-radius: 20px;
 	}
 `;

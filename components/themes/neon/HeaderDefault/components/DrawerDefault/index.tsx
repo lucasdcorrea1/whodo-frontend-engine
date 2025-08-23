@@ -93,7 +93,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 
 	const handleChangeToggle = () => {
 		setToggle(!toggle);
-		toggleTheme(toggle ? 'light' : 'dark');
+		toggleTheme('light');
 	};
 	const handleCreatedBy = () => {
 		router.push('https://codecrafterrs.com.br?utm_source=codecrafterrs&utm_medium=footer&utm_campaign=codecrafterrs');

@@ -59,22 +59,22 @@ export const blackTheme: ThemeOptions = {
     MuiPaper: {
       styleOverrides: {
         root: {
-          backgroundColor: '#181818',
-          color: '#fff',
+          backgroundColor: '#fff',
+          color: '#000',
         },
       },
     },
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: '#000',
+          backgroundColor: '#fff',
         },
       },
     },
     MuiContainer: {
       styleOverrides: {
         root: {
-          backgroundColor: '#000',
+          backgroundColor: '#fff',
         },
       },
     },

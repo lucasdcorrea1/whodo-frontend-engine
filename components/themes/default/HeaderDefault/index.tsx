@@ -144,7 +144,7 @@ const Header = () => {
 					<MuiGridContainer container>
 						<MuiGrid item xs={5}>
 							<MuiButton onClick={openDrawer}>
-								<Menu fontSize="medium" color="primary" />
+								<Menu fontSize="medium" />
 							</MuiButton>
 							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={menu} />
 						</MuiGrid>

@@ -99,7 +99,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 		router.push('https://codecrafterrs.com.br?utm_source=codecrafterrs&utm_medium=footer&utm_campaign=codecrafterrs');
 	};
 	return (
-		<MuiDrawer open={open} onClose={onClose} anchor="left">
+		<MuiDrawer open={open} onClose={onClose} anchor="left"	>
 			<MuiContainer fixed>
 				<MuiIconButton onClick={onClose}>
 					<Close />

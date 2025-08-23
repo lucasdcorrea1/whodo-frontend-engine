@@ -65,7 +65,7 @@ function replaceFontTokensDeep(value: unknown): unknown {
 }
 
 export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children }) => {
-  const [themeName, setThemeName] = useState<Theme>('dark');
+  const [themeName, setThemeName] = useState<Theme>('light');
   const { themeJson } = useThemeContext();
 
   const toggleTheme = (theme: Theme) => setThemeName(theme);
