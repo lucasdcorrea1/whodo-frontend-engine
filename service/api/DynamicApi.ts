@@ -2,6 +2,7 @@ import { Component } from '@/models/DynamicInterface';
 import { api } from './Api';
 import axios from 'axios';
 import PageApi from './PageApi';
+import { getPublicEnv } from '@/lib/publicEnv';
 
 interface PuckData {
   content: any[];
@@ -37,7 +38,7 @@ const parseComponents = (items: any[]): Component[] => {
 
 class DynamicApi {
   static async fetchPageBySlug(slug: string) {
-    const websiteId = process.env.NEXT_PUBLIC_SHOP_NAME;
+    const websiteId = getPublicEnv().NEXT_PUBLIC_SHOP_NAME;
     if (!websiteId) {
       throw new Error('Website ID não configurado');
     }
