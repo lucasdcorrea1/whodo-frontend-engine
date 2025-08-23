@@ -37,8 +37,11 @@ const parseComponents = (items: any[]): Component[] => {
 };
 
 class DynamicApi {
+  
   static async fetchPageBySlug(slug: string) {
-    const websiteId = getPublicEnv().NEXT_PUBLIC_SHOP_NAME;
+    const { NEXT_PUBLIC_SHOP_NAME } = getPublicEnv<{ NEXT_PUBLIC_SHOP_NAME?: string }>();
+
+    const websiteId = NEXT_PUBLIC_SHOP_NAME;
     if (!websiteId) {
       throw new Error('Website ID não configurado');
     }
