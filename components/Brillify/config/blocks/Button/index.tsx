@@ -1,15 +1,39 @@
 import React from "react";
 import { ComponentConfig } from "@measured/puck";
 import { Button as _Button } from "@mui/material";
-import { Home, Settings, Person, Email, Phone, LocationOn, Star, Favorite, ShoppingCart, Search, Menu, Close, ArrowBack, ArrowForward, Check, Add, Remove, Edit, Delete } from "@mui/icons-material";
 import { IconField } from "../Text/customfield";
 import { WithLayout, withLayout } from "../../components/Layout";
 
-// Mapeamento de ícones disponíveis
-const availableIcons = {
-  Home, Settings, Person, Email, Phone, LocationOn, Star, Favorite, 
-  ShoppingCart, Search, Menu, Close, ArrowBack, ArrowForward, 
-  Check, Add, Remove, Edit, Delete
+// Importações dinâmicas dos ícones
+import * as FaIcons from "react-icons/fa";
+import * as MdIcons from "react-icons/md";
+import * as IoIcons from "react-icons/io5";
+import * as BsIcons from "react-icons/bs";
+import * as AiIcons from "react-icons/ai";
+import * as BiIcons from "react-icons/bi";
+import * as FiIcons from "react-icons/fi";
+import * as HiIcons from "react-icons/hi2";
+import * as RiIcons from "react-icons/ri";
+import * as SiIcons from "react-icons/si";
+
+// Função para resolver ícones do react-icons
+const getIconComponent = (iconName?: string) => {
+  if (!iconName) return null;
+  
+  // Tenta encontrar o ícone em todas as bibliotecas
+  const iconLibraries = [
+    SiIcons, FaIcons, MdIcons, IoIcons, BsIcons, 
+    AiIcons, BiIcons, FiIcons, HiIcons, RiIcons
+  ];
+  
+  for (const library of iconLibraries) {
+    const IconComponent = library[iconName as keyof typeof library];
+    if (IconComponent && typeof IconComponent === 'function') {
+      return IconComponent;
+    }
+  }
+  
+  return null;
 };
 
 export type ButtonProps = WithLayout<{
@@ -111,13 +135,15 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
     color: "primary",
     fullWidth: false,
     size: "medium",
-    icon: "ArrowForward",
+    icon: "FaHome", // Mudando para um ícone do react-icons
     align: "left",
     borderRadius: 8,
     minWidth: 0,
     alertMode: "none",
   },
   render: ({ href, variant, label, puck, color, fullWidth, size, icon, align, borderRadius, minWidth, alertMode }) => {
+    const IconComponent = getIconComponent(icon);
+    
     return (
       <div style={{ display: "flex", justifyContent: align }}>
         <_Button
@@ -127,8 +153,10 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
           size={size}
           fullWidth={fullWidth}
           tabIndex={puck.isEditing ? -1 : undefined}
-          startIcon={icon && availableIcons[icon as keyof typeof availableIcons] ? React.createElement(availableIcons[icon as keyof typeof availableIcons]) : undefined}
-          sx={{ borderRadius: borderRadius, minWidth: minWidth,
+          startIcon={IconComponent ? React.createElement(IconComponent) : undefined}
+          sx={{ 
+            borderRadius: borderRadius, 
+            minWidth: minWidth,
             transform: alertMode === "simple" ? "translateY(-5px)" : "none",
             animation: alertMode === "simple" ? "simple 0.3s ease-in-out" : "none",
             "@keyframes simple": {
@@ -141,9 +169,7 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
             animationDirection: alertMode === "simple" ? "alternate" : "none",
             animationFillMode: alertMode === "simple" ? "forwards" : "none",
             animationPlayState: alertMode === "simple" ? "running" : "paused",
-            
           }}
-          
         >
           {label}
         </_Button>

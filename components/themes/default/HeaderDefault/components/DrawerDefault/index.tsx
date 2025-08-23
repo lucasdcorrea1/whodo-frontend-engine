@@ -96,7 +96,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 		toggleTheme(toggle ? 'light' : 'dark');
 	};
 	const handleCreatedBy = () => {
-		router.push('https://codecrafterrs.com.br?utm_source=codecrafterrs&utm_medium=footer&utm_campaign=codecrafterrs');
+		router.push('https://whodo.com.br?utm_source=whodo&utm_medium=footer&utm_campaign=whodo');
 	};
 	return (
 		<MuiDrawer open={open} onClose={onClose} anchor="left"	>
@@ -140,7 +140,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 					</MuiPaper>
 				</MuiContainerDarkMode> */}
 				<MuiTypographyFooter variant="inherit" onClick={handleCreatedBy}>
-					Desenvolvido com ❤ <br /> por Codecrafterrs
+					Desenvolvido com ❤ <br /> por Whodo
 				</MuiTypographyFooter>
 			</MuiContainerFooter>
 		</MuiDrawer>

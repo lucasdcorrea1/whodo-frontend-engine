@@ -1,4 +1,4 @@
-export { default as IconField } from "./SimpleIconField";
+export { default as IconField } from "./IconField";
 export { default as TextField } from "./TextField";
 export { default as ColorField } from "./ColorField";
 export { default as HeightField } from "./HeightField";

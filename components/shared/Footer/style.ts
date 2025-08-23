@@ -52,12 +52,16 @@ export const MuiIconButton = styled(IconButton)`
 
 export const MuiContainerDevelopment = styled(Container)`
 	display: flex;
+	background-color: transparent;
 	align-items: center;
 	justify-content: center;
 `;
 
 export const MuiButtonDevelopment = styled(Button)`
 	color: white;
+	font-weight: 400;
+	font-size: 12px;
+	white-space: nowrap;
 	text-transform: none;
-	margin-bottom: 20px;
+	border-radius: 0;
 `;

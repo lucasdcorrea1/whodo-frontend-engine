@@ -153,13 +153,17 @@ const Header = () => {
 								alt="banner"
 								height={60}
 								width={60}
+								style={{
+									transform: 'rotate(90deg)',
+								}}
 								src="https://whodo-bucket-s3.s3.amazonaws.com/images/1743202208147726719_brillify.png"
 							/>
+							<Typography variant="h6" fontWeight={500}>Whodo</Typography>
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
-							<MuiButton onClick={handleSearch}>
+							{/* <MuiButton onClick={handleSearch}>
 								<SearchOutlined fontSize="medium" />
-							</MuiButton>
+							</MuiButton> */}
 							{/* <MuiButton onClick={openLoginModal}>
 								{status === 'authenticated' ? <MuiAvatar src={''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton> */}
