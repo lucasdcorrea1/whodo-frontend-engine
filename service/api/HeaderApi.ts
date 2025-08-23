@@ -2,6 +2,7 @@
 
 import { Header, Item, Menu, MenuType, SubItem } from '@/models/HeaderInterface';
 import { api } from './Api';
+import { getPublicEnv } from '@/lib/publicEnv';
 
 type ApiMenu = {
 	id: string;
@@ -21,11 +22,13 @@ type ApiMenuItem = {
 };
 
 class HeaderApi {
-	private static WEBSITE_ID = 'b86eef0d-e879-45e0-ab9e-7fd1cdea496c';
 
 	// Usa o axios `api` já configurado com interceptors (next-auth) para Authorization
 	private static async fetchActiveMenus(): Promise<(ApiMenu & { menu_items?: ApiMenuItem[] })[]> {
-		const { data } = await api.get<(ApiMenu & { menu_items?: ApiMenuItem[] })[]>(`/websites/${this.WEBSITE_ID}/menus-active`);
+		const { NEXT_PUBLIC_SHOP_NAME } = getPublicEnv<{ NEXT_PUBLIC_SHOP_NAME?: string }>();
+
+    const websiteId = NEXT_PUBLIC_SHOP_NAME;
+		const { data } = await api.get<(ApiMenu & { menu_items?: ApiMenuItem[] })[]>(`/websites/${websiteId}/menus-active`);
 		return Array.isArray(data) ? data : [];
 	}
 
