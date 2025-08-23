@@ -11,6 +11,48 @@ export type ColumnProps = {
   content: Slot;
 };
 
+// Componente React separado que usa hooks
+const ColumnRenderer: React.FC<{
+  gap: number;
+  numColumns: number;
+  items: any;
+  justifyContent: "start" | "center" | "end";
+}> = ({ 
+  gap, 
+  numColumns, 
+  items: Items, 
+  justifyContent 
+}) => {
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => {
+      window.removeEventListener('resize', checkMobile);
+    };
+  }, []);
+
+  return (
+    <Section style={{ display: "flex", justifyContent }}>
+      <Items
+        style={{
+          display: isMobile ? "flex" : "grid",
+          flexDirection: isMobile ? "column" : "row",
+          width: "auto",
+          gap,
+          ...(isMobile ? {} : { gridTemplateColumns: `repeat(${numColumns}, 1fr)` }),
+        }}
+      />
+    </Section>
+  );
+};
+
 export const ColumnInternal: ComponentConfig<ColumnProps> = {
   label: "Colunas",
   fields: {
@@ -50,37 +92,15 @@ export const ColumnInternal: ComponentConfig<ColumnProps> = {
     justifyContent: "center",
   },
 
-  
-  render: ({ gap, numColumns, items: Items, content: Content, puck, justifyContent }) => {
-    const [isMobile, setIsMobile] = React.useState(false);
-
-    React.useEffect(() => {
-      const checkMobile = () => {
-        setIsMobile(window.innerWidth <= 768);
-      };
-
-      checkMobile();
-      window.addEventListener('resize', checkMobile);
-
-      return () => {
-        window.removeEventListener('resize', checkMobile);
-      };
-    }, []);
-
-    return (
-      <Section style={{ display: "flex", justifyContent }}>
-        <Items
-          style={{
-            display: isMobile ? "flex" : "grid",
-            flexDirection: isMobile ? "column" : "row",
-            width: "auto",
-            gap,
-            ...(isMobile ? {} : { gridTemplateColumns: `repeat(${numColumns}, 1fr)` }),
-          }}
-        />
-      </Section>
-    );
-  },
+  // Agora a função render apenas retorna o componente React
+  render: ({ gap, numColumns, items, justifyContent }) => (
+    <ColumnRenderer 
+      gap={gap}
+      numColumns={numColumns}
+      items={items}
+      justifyContent={justifyContent}
+    />
+  ),
 };
 
 export const Column = withLayout(ColumnInternal);
