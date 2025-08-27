@@ -16,48 +16,50 @@ export const Root: RootConfig<RootProps> = {
       type: "text",
       label: "Cor de fundo",
     },
+    headerMode: {
+      type: "select",
+      label: "Modo do Header",
+      options: [
+        { label: "Header Fixo (Tradicional)", value: "fixed" },
+        { label: "Header Editável (Puck)", value: "editable" }
+      ]
+    }
   },
   defaultProps: {
     title: "Página de teste",
     backgroundColor: "#ffffff",
+    headerMode: "editable"
   },
-  render: ({ puck: { isEditing, renderDropZone: DropZone }, backgroundColor }) => {
+  render: ({ puck: { isEditing, renderDropZone: DropZone }, backgroundColor, headerMode }) => {
     return (
       <div
         style={{ backgroundColor: backgroundColor, display: "flex", flexDirection: "column", minHeight: "100vh" }}
       >
-        <HeaderProvider>
-          <HeaderSimple />
-        </HeaderProvider>
-        {/* <Header editMode={isEditing} /> */}
-        <DropZone zone="default-zone" style={{ flexGrow: 1 }} />
-
-        {/* <Footer>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-        </Footer> */}
+        {/* Header Zone - Renderiza baseado no modo selecionado */}
+        {headerMode === "fixed" ? (
+          <HeaderProvider>
+            <HeaderSimple />
+          </HeaderProvider>
+        ) : (
+          <DropZone 
+            zone="header-zone" 
+            style={{ 
+              position: 'sticky', 
+              top: 0, 
+              zIndex: 1000,
+              // backgroundColor: '#ffffff',
+              borderBottom: isEditing ? '2px dashed #ccc' : 'none',
+              minHeight: isEditing ? '80px' : 'auto',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+            allow={["HeaderWithMenu", "HeaderEcommerce"]}
+          />
+        )}
+        
+        {/* Main Content Zone */}
+        <DropZone  zone="default-zone" style={{ flexGrow: 1 }} />
       </div>
     );
   },

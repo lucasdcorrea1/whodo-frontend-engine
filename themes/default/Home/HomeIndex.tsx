@@ -5,7 +5,7 @@ import { useHomeContext } from '@/contexts/HomeContext';
 
 import { ComponentConfig, Theme } from '@/models/HomeInterface';
 import componentsMap from '@/components/componentsMap';
-import { Render } from "@measured/puck";
+import { PuckRenderer } from '@/components/Brillify/config/PuckRenderer';
 import { conf } from '@/components/Brillify/config';
 
 const HomeIndex: React.FC = () => {
@@ -90,12 +90,12 @@ const HomeIndex: React.FC = () => {
 				...component.props
 			}
 		})),
-		zones: {}
+		zones: home.zones
 	};
 
 	return (
 		<>
-			<Render config={conf} data={puckData}/>
+			<PuckRenderer data={puckData}/>
 			{/* {modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}
 
 			{/* {modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />} */}

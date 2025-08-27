@@ -20,12 +20,18 @@ import { Row } from "./blocks/Grid/Row";
 import { Stack } from "./blocks/Grid/Stack";
 import { Cards } from "./blocks/Cards";
 import { ScrollBanner } from "./blocks/ScrollBanner";
+import { HeaderWithMenu, HeaderEcommerce } from "./blocks/Headers";
 import { Root } from "./root";
 import { Props } from "./types";
 
 const config = {
   root: Root,
   categories: {
+    headers: {
+      title: "Headers",
+      components: ["HeaderWithMenu", "HeaderEcommerce"],
+      defaultExpanded: false,
+    },
     layout: {
       title: "Básico",
       components: ["Grid", "Container", "Column", "Row", "Space", "Stack", "Button"]
@@ -69,6 +75,10 @@ const config = {
     // }
   },
   components: {
+    // Headers
+    HeaderWithMenu, 
+    HeaderEcommerce,
+    // Layout
     Grid,
     Text,
     Container,

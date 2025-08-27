@@ -17,8 +17,13 @@ import { ScrollingBannerProps } from "./blocks/NexPackage/ScrollingBanner";
 import { CarouselDefaultProps } from "./blocks/NexPackage/CarouselDefault";
 import { CardsProps } from "./blocks/Cards";
 import { ScrollBannerProps } from "./blocks/ScrollBanner";
+import { HeaderWithMenuProps, HeaderEcommerceProps } from "./blocks/Headers";
 
 export type Props = {
+  // Headers
+  HeaderWithMenu: HeaderWithMenuProps;
+  HeaderEcommerce: HeaderEcommerceProps;
+  // Layout
   Button: ButtonProps;
   Grid: GridProps;
   Heading: HeadingProps;

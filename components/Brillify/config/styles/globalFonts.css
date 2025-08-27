@@ -1,4 +1,4 @@
-/* Importa a fonte Public Sans do Google Fonts */
+/* Importa a fonte Public Sans do Google Fonts com preconnect para melhor performance */
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {

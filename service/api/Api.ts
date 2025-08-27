@@ -2,7 +2,7 @@ import axios from 'axios';
 import { getSession, signOut } from 'next-auth/react';
 
 export const api = axios.create({
-	baseURL: 'https://brillify.api.whodo.com.br/api/v1',
+	baseURL: 'http://localhost:8020/api/v1',
 	timeout: 30000,
 	headers: { 'Content-Type': 'application/json' },
 });

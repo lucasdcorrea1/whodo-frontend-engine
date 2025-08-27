@@ -25,4 +25,5 @@ export interface HomePage {
   shopName: string;
   products: Product[];
   banners: Banner[];
+  zones: Record<string, ComponentConfig[]>;
 }

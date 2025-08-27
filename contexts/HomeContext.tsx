@@ -34,6 +34,7 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     shopName: '',
     products: [],
     banners: [],
+    zones: {},
   });
 
   const [loading, setLoading] = useState<boolean>(true);

@@ -3,8 +3,7 @@ import { useRouter } from 'next/router';
 import Loading from '@/components/themes/default/Loading';
 import { StoreThemeProvider } from '@/themes/default/Provider/ThemeProvider';
 import DynamicApi from '@/service/api/DynamicApi';
-import { conf } from '@/components/Brillify/config';
-import { Render } from '@measured/puck';
+import { PuckRenderer } from '@/components/Brillify/config/PuckRenderer';
 
 const DynamicPage: React.FC = () => {
   const router = useRouter();
@@ -36,7 +35,7 @@ const DynamicPage: React.FC = () => {
 
   return (
     <StoreThemeProvider>
-      <Render config={conf} data={pageData}/>
+      <PuckRenderer data={pageData}/>
     </StoreThemeProvider>
   );
 };

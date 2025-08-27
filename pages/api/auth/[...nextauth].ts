@@ -5,6 +5,7 @@ import axios from 'axios';
 import { useGlobalContext } from '@/contexts/GlobalContext';
 
 export const authOptions: NextAuthOptions = {
+	secret: process.env.NEXTAUTH_SECRET,
 	providers: [
 		CredentialsProvider({
 			name: 'Credentials',
