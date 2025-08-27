@@ -39,6 +39,7 @@ export const PreviewProvider: React.FC<{ children: ReactNode }> = ({ children })
 		shopName: '',
 		products: [],
 		banners: [],
+		zones: {} // Adicionando a propriedade zones que estava faltando
 	});
 
 	useEffect(() => {
