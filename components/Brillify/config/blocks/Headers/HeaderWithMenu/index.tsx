@@ -24,6 +24,109 @@ export interface HeaderWithMenuProps {
   menuItem4Href: string;
 }
 
+// Componente principal que usa os hooks
+const HeaderWithMenuComponent = ({ 
+  logoText, 
+  logoImage, 
+  backgroundColor, 
+  textColor, 
+  height, 
+  scrollBehavior, 
+  showCTA, 
+  ctaText, 
+  ctaColor,
+  menuItem1Label,
+  menuItem1Href,
+  menuItem2Label,
+  menuItem2Href,
+  menuItem3Label,
+  menuItem3Href,
+  menuItem4Label,
+  menuItem4Href,
+  puck 
+}: HeaderWithMenuProps & { puck?: any }) => {
+  const { getHeaderStyles } = useScrollBehavior({
+    behavior: scrollBehavior,
+    threshold: 100,
+    hideThreshold: 150
+  });
+
+  const menuItems = [
+    { label: menuItem1Label, href: menuItem1Href },
+    { label: menuItem2Label, href: menuItem2Href },
+    { label: menuItem3Label, href: menuItem3Href },
+    { label: menuItem4Label, href: menuItem4Href }
+  ].filter(item => item.label && item.label.trim() !== '');
+
+  return (
+    <Box
+      component="header"
+      sx={{
+        ...getHeaderStyles(),
+        backgroundColor,
+        color: textColor,
+        height: `${height}px`,
+        display: 'flex',
+        alignItems: 'center',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+      }}
+    >
+      <Container
+        maxWidth="lg"
+        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          {logoImage ? (
+            <>
+              <img 
+                src={logoImage} 
+                alt={logoText}
+                style={{ height: '70px', marginRight: '16px' }}
+              />
+              <Typography variant="h5" component="div" sx={{ fontWeight: 'bold' }}>
+                {logoText}
+              </Typography>
+            </>
+          ) : (
+            <Typography variant="h5" component="div" sx={{ fontWeight: 'bold' }}>
+              {logoText}
+            </Typography>
+          )}
+        </Box>
+
+        {/* Menu */}
+        <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' } }}>
+          {menuItems.map((item, index) => (
+            <Button
+              key={index}
+              href={puck?.isEditing ? "#" : item.href}
+              sx={{ 
+                color: textColor, 
+                textTransform: 'none',
+                fontSize: '16px',
+                fontWeight: 500
+              }}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </Stack>
+
+        {/* CTA Button */}
+        {showCTA && (
+          <Button 
+            variant="contained" 
+            color={ctaColor as any}
+            sx={{ display: { xs: 'none', md: 'block' } }}
+          >
+            {ctaText}
+          </Button>
+        )}
+      </Container>
+    </Box>
+  );
+};
+
 export const HeaderWithMenu: ComponentConfig<HeaderWithMenuProps> = {
   label: "Header com Menu",
   fields: {
@@ -129,105 +232,7 @@ export const HeaderWithMenu: ComponentConfig<HeaderWithMenuProps> = {
     menuItem4Label: "Contato",
     menuItem4Href: "/contato"
   },
-  render: ({ 
-    logoText, 
-    logoImage, 
-    backgroundColor, 
-    textColor, 
-    height, 
-    scrollBehavior, 
-    showCTA, 
-    ctaText, 
-    ctaColor,
-    menuItem1Label,
-    menuItem1Href,
-    menuItem2Label,
-    menuItem2Href,
-    menuItem3Label,
-    menuItem3Href,
-    menuItem4Label,
-    menuItem4Href,
-    puck 
-  }) => {
-    const { getHeaderStyles } = useScrollBehavior({
-      behavior: scrollBehavior,
-      threshold: 100,
-      hideThreshold: 150
-    });
-
-    const menuItems = [
-      { label: menuItem1Label, href: menuItem1Href },
-      { label: menuItem2Label, href: menuItem2Href },
-      { label: menuItem3Label, href: menuItem3Href },
-      { label: menuItem4Label, href: menuItem4Href }
-    ].filter(item => item.label && item.label.trim() !== '');
-
-    return (
-      <Box
-        component="header"
-        sx={{
-          ...getHeaderStyles(),
-          backgroundColor,
-          color: textColor,
-          height: `${height}px`,
-          display: 'flex',
-          alignItems: 'center',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-        }}
-      >
-        <Container
-          maxWidth="lg"
-          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            {logoImage ? (
-              <>
-                <img 
-                  src={logoImage} 
-                  alt={logoText}
-                  style={{ height: '70px', marginRight: '16px' }}
-                />
-                <Typography variant="h5" component="div" sx={{ fontWeight: 'bold' }}>
-                  {logoText}
-                </Typography>
-              </>
-            ) : (
-              <Typography variant="h5" component="div" sx={{ fontWeight: 'bold' }}>
-                {logoText}
-              </Typography>
-            )}
-          </Box>
-
-          {/* Menu */}
-          <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' } }}>
-            {menuItems.map((item, index) => (
-              <Button
-                key={index}
-                href={puck?.isEditing ? "#" : item.href}
-                sx={{ 
-                  color: textColor, 
-                  textTransform: 'none',
-                  fontSize: '16px',
-                  fontWeight: 500
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </Stack>
-
-          {/* CTA Button */}
-          {showCTA && (
-            <Button 
-              variant="contained" 
-              color={ctaColor as any}
-              sx={{ display: { xs: 'none', md: 'block' } }}
-            >
-              {ctaText}
-            </Button>
-          )}
-        </Container>
-      </Box>
-    );
+  render: (props) => {
+    return <HeaderWithMenuComponent {...props} />;
   }
 };
