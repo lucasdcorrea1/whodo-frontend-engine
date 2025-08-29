@@ -21,6 +21,7 @@ import { Stack } from "./blocks/Grid/Stack";
 import { Cards } from "./blocks/Cards";
 import { ScrollBanner } from "./blocks/ScrollBanner";
 import { HeaderWithMenu, HeaderEcommerce } from "./blocks/Headers";
+import { ContactForm } from "./blocks/ContactForm";
 import { Root } from "./root";
 import { Props } from "./types";
 
@@ -48,11 +49,11 @@ const config = {
         }
       }
     },
-    // interactive: {
-    //   title: "Ações",
-    //   defaultExpanded: false,
-    //   components: ["Button"]
-    // },
+    forms: {
+      title: "Formulários",
+      components: ["ContactForm"],
+      defaultExpanded: false,
+    },
     banners: {
       title: "Banners",
       defaultExpanded: false,
@@ -63,16 +64,6 @@ const config = {
       defaultExpanded: false,
       components: ["Cards"]
     },
-    // content: {
-    //   title: "Conteúdo",
-    //   defaultExpanded: false,
-    //   components: ["ContentInfo", "CarouselDefault"]
-    // },
-    // other: {
-    //   title: "Outros",
-    //   defaultExpanded: false,
-    //   components: ["Card", "Hero", "Logos", "Stats", "Template"]
-    // }
   },
   components: {
     // Headers
@@ -93,13 +84,7 @@ const config = {
     BannerPrimary,
     ScrollingBanner,
     ScrollBanner,
-    // Card,
-    // Hero,
-    // Logos,
-    // Stats,
-    // Template,
-    // ContentInfo,
-    // CarouselDefault,
+    ContactForm,
   }
 } as Config<Props>;
 

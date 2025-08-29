@@ -18,6 +18,7 @@ import { CarouselDefaultProps } from "./blocks/NexPackage/CarouselDefault";
 import { CardsProps } from "./blocks/Cards";
 import { ScrollBannerProps } from "./blocks/ScrollBanner";
 import { HeaderWithMenuProps, HeaderEcommerceProps } from "./blocks/Headers";
+import { ContactFormProps } from "./blocks/ContactForm";
 
 export type Props = {
   // Headers
@@ -38,6 +39,7 @@ export type Props = {
   BannerPrimary: BannerPrimaryProps;
   ScrollingBanner: ScrollingBannerProps;
   ScrollBanner: ScrollBannerProps;
+  ContactForm: ContactFormProps;
   // Removidos temporariamente para debug:
   // Card: CardProps;
   // Hero: HeroProps;
