@@ -153,7 +153,7 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
         ...(formData.state_registration && { state_registration: formData.state_registration }),
       };
 
-      const response = await fetch("http://localhost:8060/api/v1/customer/whodo", {
+      const response = await fetch("https://customer.api.whodo.com.br/api/v1/customer/whodo", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
