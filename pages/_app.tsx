@@ -33,6 +33,7 @@ function MyApp({ Component, pageProps }: AppProps) {
 	return (
 		<>
 			<Head>
+				{/* Meta Pixel Code */}
 				<script
 					dangerouslySetInnerHTML={{
 						__html: `
@@ -57,7 +58,25 @@ function MyApp({ Component, pageProps }: AppProps) {
 						src="https://www.facebook.com/tr?id=2249992318767091&ev=PageView&noscript=1"
 					/>
 				</noscript>
+
+				{/* Google Analytics */}
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `
+							window.dataLayer = window.dataLayer || [];
+							function gtag(){dataLayer.push(arguments);}
+							gtag('js', new Date());
+							gtag('config', 'G-SY1FJGDH9C');
+						`
+					}}
+				/>
 			</Head>
+			
+			{/* Google Analytics Script */}
+			<Script
+				src="https://www.googletagmanager.com/gtag/js?id=G-SY1FJGDH9C"
+				strategy="afterInteractive"
+			/>
 			
 			<ThemeProvider>
 				{loading && <LoadingScreen />}
