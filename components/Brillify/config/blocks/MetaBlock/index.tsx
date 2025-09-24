@@ -913,7 +913,7 @@ export const MetaBlockView = ({
 
       {!safeTree ? (
         <Box sx={{ color: "red" }}>
-          Forneça DB com <b>type</b> válido em localStorage (ex.: "testimonial" ou "product").
+          Forneça DB com <b>type</b> válido em localStorage (ex.: testimonial ou product).
         </Box>
       ) : (
         <Box sx={{ display: "flex", justifyContent, width: "100%" }}>
