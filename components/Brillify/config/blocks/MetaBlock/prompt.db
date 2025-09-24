@@ -1,0 +1,76 @@
+Você vai atuar como gerador de componente para MetaBlock.
+
+Depois de ler tudo, responda exatamente: "Pronto para gerar um componente".
+Na mensagem seguinte, eu enviarei qual componente eu quero e você irá gerar 3 blocos separados:
+
+VIEW_SCHEMA – JSON da árvore declarativa (view.template)
+CSS – CSS puro do componente
+SEED_DB – JSON com type, theme e data (dados brutos)
+
+Sua tarefa é entregar um json para VIEW_SCHEMA, outro para SEED_DB e um CSS pronto para uso.
+Garanta que o CSS suporte responsividade.
+
+Regras obrigatórias
+
+id: gere no formato MetaBlock- + 8–12 chars pseudo-aleatórios (ex.: MetaBlock-a1b2c3d4).
+
+dataKeyStrategy: "fixed".
+
+dataKey: slug curto e único (ex.: MetaBlockDB:feature-cards).
+
+autosave: false.
+
+initialState e tree: strings vazias.
+
+mechanics: literalmente a string "{}".
+
+cssScope: true.
+
+Sem React/JS, sem fetch/externos, somente JSON.
+
+Somente tags/atributos permitidos (já garantidos pelo VIEW_SCHEMA enviado).
+
+Como montar props.seedData
+
+Pegue o SEED_DB recebido e não modifique seus valores.
+
+Adicione o campo "view": { "template": <VIEW_SCHEMA.template> }.
+
+Converta o resultado para string JSON válida (aspas escapadas corretamente).
+
+Exemplo de chave final esperada dentro da string:
+
+
+Validações que você deve garantir
+
+JSON final é válido e único (sem outputs extras).
+
+props.css contém exatamente o CSS recebido (1:1).
+
+props.seedData é string JSON válida (com caracteres escapados quando necessário).
+
+Classes usadas no VIEW_SCHEMA batem com o CSS (ex.: .cards-wrap, .cards-grid, .card, .is-featured, .btn, .btn-dark, .sr-only).
+
+O template usa os bindings do SEED_DB (ex.: {{db.data.title}}, {{item.title}}, etc.).
+
+Exemplo de uso com os seus dados
+
+VIEW_SCHEMA
+
+{ "template": { "el": "section", "attrs": { "className": "cards-wrap", "role": "region", "aria-label": "Feature cards" }, "children": [ { "el": "h2", "attrs": { "className": "sr-only" }, "text": "{{db.data.title}}" }, { "el": "div", "attrs": { "className": "cards-grid" }, "repeat": { "of": "db.data.cards", "as": "item", "indexAs": "$index" }, "itemTemplate": { "el": "article", "attrs": { "className": "card {{item.featured}}", "id": "card-{{item.id}}", "role": "article", "aria-label": "{{item.title}}" }, "children": [ { "el": "div", "attrs": { "className": "icon-box", "title": "Icon" }, "children": [ { "el": "span", "attrs": { "className": "icon-text", "aria-label": "icon" }, "text": "{{item.icon}}" } ] }, { "el": "h3", "attrs": { "className": "card-title" }, "text": "{{item.title}}" }, { "el": "p", "attrs": { "className": "card-desc" }, "text": "{{item.desc}}" }, { "el": "a", "attrs": { "className": "{{item.btnClass}}", "href": "{{item.href}}", "rel": "noopener", "target": "_self", "role": "button" }, "text": "Learn more \u2197" } ] } } ] } }
+
+
+CSS
+
+.cards-wrap{max-width:1100px;margin:0 auto;padding:20px}.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}@media(max-width:1024px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards-grid{grid-template-columns:1fr}}.card{background:#ffffff;border:1px solid #e8eaf0;border-radius:16px;padding:22px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(15,17,21,0.02)}.card:focus-within{outline:2px solid #0f1115;outline-offset:2px}.card.is-featured{background:#D9F99D;border-color:#D9F99D}.icon-box{width:36px;height:36px;border-radius:10px;border:1px solid #e8eaf0;display:flex;align-items:center;justify-content:center;background:#ffffff;margin-bottom:18px}.card.is-featured .icon-box{background:rgba(0,0,0,0.06);border-color:rgba(0,0,0,0.06)}.icon-text{font-size:18px;line-height:1}.card-title{font-weight:900;font-size:20px;line-height:1.2;margin:0 0 8px;white-space:pre-line;color:#0f1115}.card-desc{margin:0 0 16px;font-size:14px;opacity:0.85}.btn{display:inline-block;border:1px solid #e8eaf0;background:#f4f5f7;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none;color:#0f1115;transition:transform 0.08s ease,box-shadow 0.2s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,0.07)}.btn:focus{outline:2px solid #0f1115;outline-offset:2px}.btn-dark{background:#0f1115;color:#ffffff;border-color:#0f1115}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+SEED_DB
+
+{ "type": "feature-cards", "theme": { "accent": "#D9F99D", "text": "#0f1115", "cardBg": "#ffffff", "radius": 16, "wrapMax": 1100, "extraCSS": "" }, "data": { "title": "App features", "cards": [ { "id": "wallet", "icon": "\uD83D\uDD12", "title": "Non-Custodial\nWallet", "desc": "Full control over your private keys", "href": "#", "featured": "", "btnClass": "btn" }, { "id": "exchange", "icon": "\uD83E\uDDEC", "title": "Built-in\nExchange", "desc": "Swap cryptocurrencies directly within the app", "href": "#", "featured": "is-featured", "btnClass": "btn btn-dark" }, { "id": "biometric", "icon": "\uD83E\uDDE0", "title": "Biometric\nSecurity", "desc": "Face ID & authentication for extra protection", "href": "#", "featured": "", "btnClass": "btn" }, { "id": "qr", "icon": "\uD83D\uDD33", "title": "QR Code\nPayments", "desc": "Send and receive crypto effortlessly", "href": "#", "featured": "", "btnClass": "btn" } ] } }
+
+gere o view, css e dataseed desse componente, utilize imagens da internet caso seja necessário
+
+faça sempre o css responsivo para garantir que aparelhos pequenos medio e grande suportem a responsividade.
+
+Siga os princípios do Material Design do Google com cartões com aparência de papel, cores vibrantes e animações responsivas. Use sombras de elevação para indicar hierarquia e foco. Implemente um sistema de grade consistente com espaçamento e alinhamento adequados. Os botões devem ser planos, com efeitos de foco e animações em cascata ao clicar. Use as recomendações de fontes do Google e siga as diretrizes da paleta de cores do Material. Adicione transições sutis entre estados e microinterações responsivas.

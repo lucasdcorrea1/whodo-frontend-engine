@@ -36,7 +36,7 @@ export const Dot = styled.div<{ delay: string }>`
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: orange;
+  background: black;
   animation: ${bounce} 1.2s infinite ease-in-out;
   animation-delay: ${(props) => props.delay};
 `;
@@ -44,5 +44,5 @@ export const Dot = styled.div<{ delay: string }>`
 export const LoadingText = styled.div`
   font-size: 24px;
   font-weight: bold;
-  color: purple;
+  color: black;
 `;

@@ -6,9 +6,14 @@
   --font-public-sans: 'Public Sans';
 }
 
+body {
+  font-family: var(--font-public-sans), sans-serif;
+  color: black;
+}
 /* Garante que a fonte esteja disponível para o editor */
 .puck-editor {
   font-family: var(--font-public-sans), sans-serif;
+
 }
 
 /* Aplica a fonte aos componentes do editor */
