@@ -46,8 +46,9 @@ export const RowInternal: ComponentConfig<RowProps> = {
             display: "grid",
             flexDirection: "row",
             width: "auto",
+            minHeight: 120,
             gap,
-            gridTemplateRows: `repeat(${numRows}, 1fr)`,
+            gridTemplateRows: `repeat(${numRows}, minmax(64px, auto))`,
           }}
         />
       </Section>

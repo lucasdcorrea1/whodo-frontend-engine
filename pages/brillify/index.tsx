@@ -19,6 +19,7 @@ import { AccordionProvider, CustomAccordion } from '@/components/fields/Accordeo
 import EditIcon from '@mui/icons-material/Edit';
 import { ComponentItem } from '../../components/Brillify/config/components/ComponentItem';
 import { api } from '@/service/api/Api';
+import { BsEye } from 'react-icons/bs';
 
 const initialData = {
   root: {
@@ -106,20 +107,48 @@ const BrillifyEditor: React.FC = () => {
     const tokenSite = tokenUrl[tokenUrl.length - 1];
     const tokenValue = tokenUrl[tokenUrl.length - 2];
 
-    const response = await api.post(`/websites/${tokenSite}/url/${url}`, dataWithIds, {
+    api.post(`/websites/${tokenSite}/url/${url}`, dataWithIds, {
       headers: {
         'X-Resource-Token': `${tokenValue}`,
       }
+    }).then((r) => {
+      setEditorData(dataWithIds);
+      setNotification({
+        open: true,
+        message: 'Página publicada com sucesso',
+        type: 'success'
+      });
+    }).catch((error) => {
+      console.log({ error })
+      setNotification({
+        open: true,
+        message: 'Erro ao publicar página, atualize a página e tente novamente',
+        type: 'error'
+      });
     });
-    console.log('Dados do editor atualizados:', response);
-    setEditorData(dataWithIds);
   }
+
+  // useEffect(() => {
+  //   const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+  //     event.preventDefault();
+  //     event.returnValue = 'Tem certeza que deseja recarregar a página? Suas alterações podem ser perdidas.';
+  //     return 'Tem certeza que deseja recarregar a página? Suas alterações podem ser perdidas.';
+  //   };
+
+  //   window.addEventListener('beforeunload', handleBeforeUnload);
+
+  //   return () => {
+  //     window.removeEventListener('beforeunload', handleBeforeUnload);
+  //   };
+  // }, []);
+
   return (
     <>
       <Box sx={brillifyStyles.editorArea}>
         <FontProvider>
         <AccordionProvider>
           <Puck
+          
             iframe={{
               enabled: false
             }}
@@ -176,9 +205,14 @@ const BrillifyEditor: React.FC = () => {
               },
               headerActions: ({ children }) => (
                 <>
-                  <Button>
-                    <EditIcon fontSize="small" />
-                    Preview
+                  <Button 
+                    variant="outlined"
+                    onClick={() => {
+                      window.open(url as string)
+                    }}
+                  >
+                    <BsEye style={{marginRight: 12}}/>
+                    Ver página
                   </Button>
                   {children}
                 </>
@@ -189,7 +223,19 @@ const BrillifyEditor: React.FC = () => {
               //   </ActionBar>
               // ),
               components: ({ children }) => <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{children}</Box>,
-              componentItem: ({ name }) => <ComponentItem name={name} />,
+              componentItem: (props) => {
+                const { children, name } = props;
+                const fullName = React.isValidElement(children) 
+                ? children.props?.children?.props?.children?.[0]?.props?.children 
+                : '';
+
+                return (
+                  <>
+                    <ComponentItem name={name} fullName={fullName}/>
+                    {/* {props.children} */}
+                  </>
+                )
+              }
               // fields: ({ children }) => {
               //   return <FieldList children={children}/>;
               // },
@@ -229,7 +275,7 @@ const BrillifyEditor: React.FC = () => {
         open={notification.open}
         autoHideDuration={6000}
         onClose={() => setNotification({ ...notification, open: false })}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <Alert 
           onClose={() => setNotification({ ...notification, open: false })} 

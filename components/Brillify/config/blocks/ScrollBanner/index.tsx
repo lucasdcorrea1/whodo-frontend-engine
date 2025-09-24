@@ -199,6 +199,7 @@ const ScrollBannerComponent = ({
 
 const config = {
   fields: {
+    label: "Banner Animado",
     speed: {
       type: "number",
       label: "Velocidade (1-100)",

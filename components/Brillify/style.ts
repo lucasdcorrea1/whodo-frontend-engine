@@ -46,6 +46,40 @@ export const brillifyStyles = {
     flex: 1,
     overflow: 'hidden',
     position: 'relative',
+    '& [class*="_PuckLayout-inner_"]': {
+      display: 'grid',
+      gridTemplateColumns: '280px var(--puck-frame-width, 1fr) 520px!important',
+    },
+    // quando as duas sidebars estiverem visíveis, ajusta a var usada pelo grid
+      '& [class*="_PuckLayout--leftSideBarVisible_"][class*="_PuckLayout--rightSideBarVisible_"] [class*="_PuckLayout-inner_"]': {
+        '--puck-side-bar-width': '420px', // ajuste aqui
+        // opcional: controlar o gap e o frame
+        // '--puck-frame-width': '1fr',
+        // columnGap: 24,
+      },
+
+    // '& [class*="_PuckLayout-inner_"]': {
+    //   display: 'grid',
+    //   gridTemplateColumns: '280px 1fr 420px', // esq | preview | direita
+    //   columnGap: 12,                          // opcional
+    // },
+
+    // // sidebar direita (inspector)
+    // '& [class*="_PuckLayout-rightSideBar_"]': {
+    //   width: 420,
+    //   minWidth: 420,
+    //   maxWidth: 520,
+    //   flex: '0 0 420px',
+    //   boxSizing: 'border-box',
+    // },
+
+    // // se quiser também fixar a esquerda (opcional)
+    // '& [class*="_PuckLayout-leftSideBar_"]': {
+    //   width: 280,
+    //   minWidth: 240,
+    //   flex: '0 0 280px',
+    //   boxSizing: 'border-box',
+    // },
     '& #frame-root': {
       backgroundColor: 'red'
     },

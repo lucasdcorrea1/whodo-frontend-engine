@@ -23,6 +23,8 @@ import { ScrollBanner } from "./blocks/ScrollBanner";
 import { HeaderWithMenu, HeaderEcommerce } from "./blocks/Headers";
 import { ContactForm } from "./blocks/ContactForm";
 import { Root } from "./root";
+import { TestimonialsCarousel } from "./blocks/Testimonials";
+import { MetaBlock } from "./blocks/MetaBlock";
 import { Props } from "./types";
 
 const config = {
@@ -51,7 +53,7 @@ const config = {
     },
     forms: {
       title: "Formulários",
-      components: ["ContactForm"],
+      components: ["ContactForm", "TestimonialsCarousel"],
       defaultExpanded: false,
     },
     banners: {
@@ -70,6 +72,7 @@ const config = {
     HeaderWithMenu, 
     HeaderEcommerce,
     // Layout
+    MetaBlock,
     Grid,
     Text,
     Container,
@@ -85,6 +88,7 @@ const config = {
     ScrollingBanner,
     ScrollBanner,
     ContactForm,
+    TestimonialsCarousel,
   }
 } as Config<Props>;
 

@@ -45,8 +45,9 @@ const ColumnRenderer: React.FC<{
           display: isMobile ? "flex" : "grid",
           flexDirection: isMobile ? "column" : "row",
           width: "auto",
+          minWidth: `calc(100vw / ${numColumns})`,
           gap,
-          ...(isMobile ? {} : { gridTemplateColumns: `repeat(${numColumns}, 1fr)` }),
+          ...(isMobile ? {} : { gridTemplateColumns: `repeat(${numColumns}, minmax(64px, auto))`, gridAutoRows: `minmax(64px, auto)` }),
         }}
       />
     </Section>

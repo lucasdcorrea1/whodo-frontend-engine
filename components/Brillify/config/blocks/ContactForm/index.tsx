@@ -283,7 +283,21 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+        {/* <Grid item xs={12}>
+          <TextField
+            select
+            fullWidth
+            label="Tipo de Pessoa"
+            value={formData.type}
+            options={[
+              { label: "PF", value: "PF" },
+              { label: "PJ", value: "PJ" },
+            ]}
+            onChange={handleChange("type")}
+            sx={fieldStyles}
+            />
+        </Grid> */}
+          {/* <Grid item xs={12} sm={6}>
             <TextField
               fullWidth
               label="CPF"
@@ -291,9 +305,9 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
               onChange={handleChange("cpf")}
               sx={fieldStyles}
             />
-          </Grid>
+          </Grid> */}
 
-          <Grid item xs={12} sm={6}>
+          {/* <Grid item xs={12} sm={6}>
             <TextField
               fullWidth
               label="CNPJ"
@@ -301,7 +315,7 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
               onChange={handleChange("cnpj")}
               sx={fieldStyles}
             />
-          </Grid>
+          </Grid> */}
 
           {formData.cnpj && (
             <>
@@ -327,7 +341,7 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
             </>
           )}
 
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <FormControlLabel
               control={
                 <Checkbox
@@ -338,7 +352,7 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
               label="Aceito receber mensagens via WhatsApp"
               sx={checkboxStyles}
             />
-          </Grid>
+          </Grid> */}
 
           <Grid item xs={12}>
             <FormControlLabel
@@ -348,7 +362,7 @@ const ContactFormComponent: React.FC<ContactFormProps> = ({
                   onChange={handleChange("newsletter")}
                 />
               }
-              label="Desejo receber novidades por email"
+              label="Concordo com as políticas de privacidade"
               sx={checkboxStyles}
             />
           </Grid>

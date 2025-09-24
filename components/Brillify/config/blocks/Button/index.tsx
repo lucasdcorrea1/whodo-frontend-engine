@@ -1,10 +1,11 @@
 import React from "react";
 import { ComponentConfig } from "@measured/puck";
 import { Button as _Button } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { IconField } from "../Text/customfield";
+import ColorField from "../Text/customfield/ColorField"; 
 import { WithLayout, withLayout } from "../../components/Layout";
 
-// Importações dinâmicas dos ícones
 import * as FaIcons from "react-icons/fa";
 import * as MdIcons from "react-icons/md";
 import * as IoIcons from "react-icons/io5";
@@ -16,31 +17,37 @@ import * as HiIcons from "react-icons/hi2";
 import * as RiIcons from "react-icons/ri";
 import * as SiIcons from "react-icons/si";
 
-// Função para resolver ícones do react-icons
 const getIconComponent = (iconName?: string) => {
   if (!iconName) return null;
-  
-  // Tenta encontrar o ícone em todas as bibliotecas
   const iconLibraries = [
-    SiIcons, FaIcons, MdIcons, IoIcons, BsIcons, 
-    AiIcons, BiIcons, FiIcons, HiIcons, RiIcons
+    SiIcons,
+    FaIcons,
+    MdIcons,
+    IoIcons,
+    BsIcons,
+    AiIcons,
+    BiIcons,
+    FiIcons,
+    HiIcons,
+    RiIcons,
   ];
-  
   for (const library of iconLibraries) {
-    const IconComponent = library[iconName as keyof typeof library];
-    if (IconComponent && typeof IconComponent === 'function') {
+    const IconComponent = (library as any)[iconName as keyof typeof library];
+    if (IconComponent && typeof IconComponent === "function") {
       return IconComponent;
     }
   }
-  
   return null;
 };
+
+const isValidHex = (c?: string) => !!c && /^#([0-9A-F]{3}){1,2}$/i.test(c);
+const ensureHex = (c?: string, fallback = "#1976d2") => (isValidHex(c) ? (c as string) : fallback);
 
 export type ButtonProps = WithLayout<{
   label: string;
   href: string;
   variant: "contained" | "outlined" | "text";
-  color: "primary" | "secondary";
+  color: "primary" | "secondary" | "custom";
   fullWidth: true | false;
   size: "small" | "medium" | "large";
   icon: string;
@@ -48,21 +55,19 @@ export type ButtonProps = WithLayout<{
   borderRadius: number;
   minWidth: number;
   alertMode: "none" | "simple" | "filled";
+  customBgColor?: string;
+  customTextColor?: string;
 }>;
 
 export const ButtonInternal: ComponentConfig<ButtonProps> = {
-  label: "Button",
+  label: "Botão",
   fields: {
     label: { type: "text", label: "Texto do botão" },
     href: { type: "text", label: "Link" },
     icon: {
       type: "custom",
       render: ({ value, onChange }) => (
-        <IconField
-          label="Ícone"
-          value={value}
-          onChange={onChange}
-        />
+        <IconField label="Ícone" value={value} onChange={onChange} />
       ),
     },
     alertMode: {
@@ -101,10 +106,37 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
       label: "Cor",
       type: "radio",
       options: [
-        { label: "primary", value: "primary" },
-        { label: "secondary", value: "secondary" },
+        { label: "Primária", value: "primary" },
+        { label: "Secundária", value: "secondary" },
+        { label: "Personalizada", value: "custom" },
       ],
     },
+   // em cada field custom:
+    customBgColor: {
+      label: "Cor de fundo (custom)",
+      type: "custom",
+      render: ({ value, onChange }) => (
+        <ColorField
+          label="Fundo"
+          value={value as string}
+          onChange={onChange}
+          defaultColor="#1976d2"
+        />
+      ),
+    },
+    customTextColor: {
+      label: "Cor do texto (custom)",
+      type: "custom",
+      render: ({ value, onChange }) => (
+        <ColorField
+          label="Texto"
+          value={value as string}
+          onChange={onChange}
+          defaultColor="#ffffff"
+        />
+      ),
+    },
+
     fullWidth: {
       label: "Largura Total",
       type: "radio",
@@ -135,40 +167,97 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
     color: "primary",
     fullWidth: false,
     size: "medium",
-    icon: "FaHome", // Mudando para um ícone do react-icons
+    icon: "FaHome",
     align: "left",
     borderRadius: 8,
     minWidth: 0,
     alertMode: "none",
+    customBgColor: "#1976d2",
+    customTextColor: "#ffffff",
   },
-  render: ({ href, variant, label, puck, color, fullWidth, size, icon, align, borderRadius, minWidth, alertMode }) => {
+  render: ({
+    href,
+    variant,
+    label,
+    puck,
+    color,
+    fullWidth,
+    size,
+    icon,
+    align,
+    borderRadius,
+    minWidth,
+    alertMode,
+    customBgColor,
+    customTextColor,
+  }) => {
     const IconComponent = getIconComponent(icon);
-    
+
+    const isCustom = color === "custom";
+    const bg = ensureHex(customBgColor, "#1976d2");
+    const fg = ensureHex(customTextColor, "#ffffff");
+
+    const alertStyles =
+      alertMode === "simple"
+        ? {
+            transform: "translateY(-5px)",
+            animation: "simple 0.6s ease-in-out infinite alternate",
+            "@keyframes simple": {
+              "0%": { transform: "translateY(-5px)" },
+              "100%": { transform: "translateY(0px)" },
+            },
+          }
+        : alertMode === "filled"
+        ? {
+            animation: "pulse 1.6s ease-in-out infinite",
+            "@keyframes pulse": {
+              "0%": { boxShadow: `0 0 0 0 ${alpha(isCustom ? bg : "currentColor", 0.4)}` },
+              "70%": { boxShadow: `0 0 0 12px ${alpha(isCustom ? bg : "currentColor", 0)}` },
+              "100%": { boxShadow: `0 0 0 0 ${alpha(isCustom ? bg : "currentColor", 0)}` },
+            },
+          }
+        : {};
+
+    const customSx = isCustom
+      ? (
+          variant === "contained"
+            ? {
+                backgroundColor: bg,
+                color: fg,
+                "&:hover": { filter: "brightness(0.9)" },
+              }
+            : variant === "outlined"
+            ? {
+                color: fg,
+                borderColor: bg,
+                "&:hover": {
+                  backgroundColor: alpha(bg, 0.08),
+                  borderColor: bg,
+                },
+              }
+            : // text
+              {
+                color: fg,
+                "&:hover": { backgroundColor: alpha(fg, 0.08) },
+              }
+        )
+      : {};
+
     return (
       <div style={{ display: "flex", justifyContent: align }}>
         <_Button
           href={puck.isEditing ? "#" : href}
           variant={variant}
-          color={color}
+          color={isCustom ? undefined : (color as any)} // ⬅️ usa paleta do tema quando não for custom
           size={size}
           fullWidth={fullWidth}
           tabIndex={puck.isEditing ? -1 : undefined}
           startIcon={IconComponent ? React.createElement(IconComponent) : undefined}
-          sx={{ 
-            borderRadius: borderRadius, 
-            minWidth: minWidth,
-            transform: alertMode === "simple" ? "translateY(-5px)" : "none",
-            animation: alertMode === "simple" ? "simple 0.3s ease-in-out" : "none",
-            "@keyframes simple": {
-              "0%": { transform: "translateY(-5px)" },
-              "100%": { transform: "translateY(0px)" },
-            },
-            animationDuration: alertMode === "simple" ? "0.3s" : "0s",
-            animationTimingFunction: alertMode === "simple" ? "ease-in-out" : "none",
-            animationIterationCount: alertMode === "simple" ? "infinite" : "none",
-            animationDirection: alertMode === "simple" ? "alternate" : "none",
-            animationFillMode: alertMode === "simple" ? "forwards" : "none",
-            animationPlayState: alertMode === "simple" ? "running" : "paused",
+          sx={{
+            borderRadius,
+            minWidth,
+            ...customSx,
+            ...alertStyles,
           }}
         >
           {label}
@@ -178,4 +267,4 @@ export const ButtonInternal: ComponentConfig<ButtonProps> = {
   },
 };
 
-export const Button = withLayout(ButtonInternal as ComponentConfig<ButtonProps>); 
+export const Button = withLayout(ButtonInternal as ComponentConfig<ButtonProps>);

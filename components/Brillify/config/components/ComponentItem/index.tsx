@@ -1,5 +1,7 @@
 import React from 'react';
 import styles from './styles.module.css';
+import { Box } from '@mui/material';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 
 type IconProps = {
   type: string | undefined;
@@ -41,16 +43,22 @@ const Icon: React.FC<IconProps> = ({ type }) => {
 
 type ComponentItemProps = {
   name: string | undefined;
+  fullName: string | undefined;
 };
 
-export const ComponentItem: React.FC<ComponentItemProps> = ({ name }) => {
+export const ComponentItem: React.FC<ComponentItemProps> = ({ name, fullName }) => {
   const safeLabel = name || 'Container';
   return (
     <div className={styles.componentItem} title={safeLabel}>
-      <div className={styles.iconWrap}>
-        <Icon type={safeLabel} />
-      </div>
-      <span className={styles.name}>{safeLabel}</span>
+      <Box display="flex" alignItems="center" gap={1}>
+        <div className={styles.iconWrap}>
+          <Icon type={safeLabel} />
+        </div>
+        <span className={styles.name}>{fullName}</span>
+      </Box>
+      <Box>
+        <DragIndicatorIcon fontSize="small" />
+      </Box>
     </div>
   );
 }; 
