@@ -856,11 +856,36 @@ export const MetaBlockView = ({
 
     (async () => {
       const exists = hasDBInLocal(effectiveKey);
-      if (!exists && seed && Object.keys(seed).length) {
-        await saveDBLocal(effectiveKey, seed); // inicializa
+      
+      // Se não existe no localStorage, cria com seedData das props
+      if (!exists) {
+        // Usa o seedData que vem das props do componente
+        const initialData = seed && Object.keys(seed).length > 0 
+          ? seed 
+          : {
+              // Fallback mínimo apenas se não houver seedData
+              type: "testimonial",
+              title: "Conteúdo Dinâmico",
+              subtitle: "Configure os dados no localStorage",
+              theme: { 
+                accent: "#8b5cf6", 
+                text: "#000000", 
+                cardBg: "#ffffff", 
+                radius: 16, 
+                wrapMax: 1100, 
+                extraCSS: "" 
+              },
+              items: [],
+              __admin: true
+            };
+        
+        await saveDBLocal(effectiveKey, initialData);
+        setState(s => ({ ...s, db: initialData, _dbDirty: false }));
+      } else {
+        // Se já existe, apenas carrega
+        const data = await loadRef.current();
+        setState(s => ({ ...s, db: data, _dbDirty: false }));
       }
-      const data = await loadRef.current();
-      setState(s => ({ ...s, db: data, _dbDirty: false }));
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [effectiveKey, JSON.stringify(seed)]);
