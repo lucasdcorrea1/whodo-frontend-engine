@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ComponentConfig } from "@measured/puck";
 import { withLayout, WithLayout } from "../../components/Layout";
 import { Box, Stack, TextField, InputAdornment, Slider, Button } from "@mui/material";
+import { CssEditorField, JSONEditorField } from "./_components/CssEditorField";
 
 // =============================================================
 // MetaBlock – Engine dinâmico via DB (localStorage)
@@ -81,7 +82,7 @@ export type MetaBlockProps = WithLayout<{
   maxWidth?: string;
   align?: "left" | "center" | "right";
   structureMode?: "single" | "free";
-  viewSchema?: ViewSchema | string;
+  viewSchema?: string;
   // Data layer (LS)
   dataKey?: string;                        // chave base LS
   dataKeyStrategy?: "auto" | "fixed";      // auto = sufixa com id; fixed = usa como está
@@ -128,16 +129,31 @@ export type ViewSchema = {
   variant?: "auto" | "testimonial" | "product" | "none"; // controla css base do tema
 };
 
-function applyAllStrings<T extends Record<string, any>>(node: T, ctx: Record<string, any>): T {
-  // mesma lógica do deepApplyBindings, mas sem depender de 'bind'
-  const out: any = Array.isArray(node) ? [] : {};
-  for (const k in node) {
-    const v = (node as any)[k];
-    if (typeof v === "string") out[k] = applyTemplate(v, ctx);
-    else if (v && typeof v === "object") out[k] = applyAllStrings(v, ctx);
-    else out[k] = v;
+function applyTemplateSelective(str: string, ctx: Record<string, any>, rootsAllowed: string[]) {
+  return str.replace(MUSTACHE, (_, expr) => {
+    const key = expr.trim();
+    const root = key.split(".")[0];
+    if (!rootsAllowed.includes(root)) {
+      // mantém a mustache intocada para fase de bind
+      return `{{${key}}}`;
+    }
+    const val = getByPath(ctx, key);
+    return val == null ? "" : String(val);
+  });
+}
+
+function walkAndTemplateSelective<T>(node: T, ctx: Record<string, any>, rootsAllowed: string[]): T {
+  if (node == null) return node as T;
+  if (typeof node === "string") return applyTemplateSelective(node, ctx, rootsAllowed) as any;
+  if (Array.isArray(node)) return node.map(n => walkAndTemplateSelective(n, ctx, rootsAllowed)) as any;
+  if (typeof node === "object") {
+    const out: any = Array.isArray(node) ? [] : {};
+    for (const [k, v] of Object.entries(node as any)) {
+      out[k] = walkAndTemplateSelective(v, ctx, rootsAllowed);
+    }
+    return out;
   }
-  return out as T;
+  return node as T;
 }
 
 function materializeViewTemplate(node: DynNode, ctx: Record<string, any>): DynNode {
@@ -156,44 +172,51 @@ function materializeViewTemplate(node: DynNode, ctx: Record<string, any>): DynNo
     const repeated: DynNode[] = (Array.isArray(list) ? list : []).map((it: any, i: number) => {
       const localCtx = { ...ctx, [as]: it, [indexAs]: i };
       // 1) expande o template do item (recursivo)
-      const expanded = materializeViewTemplate(n.itemTemplate, localCtx);
-      // 2) aplica mustaches para strings no nível do item
-      return applyAllStrings(expanded, localCtx);
+      const expanded = materializeViewTemplate(
+        walkAndTemplateSelective(n.itemTemplate, localCtx, ["db", "data", as, indexAs]),
+        localCtx
+      );
+      return expanded;
     });
 
     n.children = [...children, ...repeated];
     delete n.repeat;
     delete n.itemTemplate;
   } else {
-    // processa filhos recursivamente
     if (Array.isArray(n.children)) {
       n.children = n.children.map((c: any) =>
-        typeof c === "string" ? applyTemplate(c, ctx) : materializeViewTemplate(c, ctx)
+        typeof c === "string"
+          ? applyTemplateSelective(c, ctx, ["db", "data"])
+          : materializeViewTemplate(c, ctx)
       );
     } else if (typeof n.children === "string") {
-      n.children = applyTemplate(n.children, ctx);
+      n.children = applyTemplateSelective(n.children, ctx, ["db", "data"]);
     }
   }
 
   // aplica mustache em attrs/style/text deste nível usando o contexto passado
-  if (n.attrs) n.attrs = applyAllStrings(n.attrs, ctx);
-  if (n.style) n.style = applyAllStrings(n.style, ctx);
-  if (typeof n.text === "string") n.text = applyTemplate(n.text, ctx);
+  if (n.attrs) n.attrs = walkAndTemplateSelective(n.attrs, ctx, ["db", "data"]);
+  if (n.style) n.style = walkAndTemplateSelective(n.style, ctx, ["db", "data"]);
+  if (typeof n.text === "string") n.text = applyTemplateSelective(n.text, ctx, ["db", "data"]);
 
   return n;
 }
 
-
-function deepApplyBindings<T extends Record<string, any>>(obj: T, ctx: Record<string, any>) {
-  const out: any = Array.isArray(obj) ? [] : {};
-  for (const k in obj) {
-    const v = (obj as any)[k];
-    if (typeof v === "string") out[k] = applyTemplate(v, ctx);
-    else if (v && typeof v === "object") out[k] = deepApplyBindings(v, ctx);
-    else out[k] = v;
+function walkAndTemplate<T>(node: T, ctx: Record<string, any>): T {
+  if (node == null) return node;
+  if (typeof node === "string") return applyTemplate(node, ctx) as any;
+  if (Array.isArray(node)) return node.map(n => walkAndTemplate(n, ctx)) as any;
+  if (typeof node === "object") {
+    const out: any = Array.isArray(node) ? [] : {};
+    for (const [k, v] of Object.entries(node as any)) {
+      out[k] = walkAndTemplate(v, ctx);
+    }
+    return out;
   }
-  return out as T;
+  return node;
 }
+
+
 function deepMerge<T>(a: any, b: any): T {
   if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b] as any;
   if (a && typeof a === "object" && b && typeof b === "object") {
@@ -290,17 +313,7 @@ function useActionRuntime(
         },
       });
 
-      const bindStrings = (obj: any, ctx: any): any => {
-        if (obj == null) return obj;
-        if (typeof obj === "string") return applyTemplate(obj, ctx);
-        if (Array.isArray(obj)) return obj.map((v) => bindStrings(v, ctx));
-        if (typeof obj === "object") {
-          const out: any = Array.isArray(obj) ? [] : {};
-          for (const k in obj) out[k] = bindStrings(obj[k], ctx);
-          return out;
-        }
-        return obj;
-      };
+      
       // -----------------------------------------------------------------------
 
       const exec = async (actRaw?: DynAction) => {
@@ -308,7 +321,7 @@ function useActionRuntime(
 
         // PATCH: materializa o action com state+event
         const ctx = makeCtx(evt as any);
-        const act = bindStrings(actRaw as any, ctx) as DynAction;
+        const act = walkAndTemplate(actRaw as any, ctx) as DynAction;
 
         switch (act.type) {
           case "setState":
@@ -470,8 +483,8 @@ function useActionRuntime(
                   const next = { ...s, db: { ...(s.db||{}) }, _dbDirty: true };
                   const arr = getByPath(next, `db.${path}`) ?? [];
                   if (Array.isArray(arr)) {
-                    const i = arr.findIndex((x:any) => x?.id === id);
-                    if (i >= 0) arr.splice(i, 1);
+                    const nextArr = arr.filter((x:any) => x?.id !== id);
+                    setByPath(next, `db.${path}`, nextArr);     // 👈 reatribui array novo
                   }
                   return next;
                 });
@@ -504,18 +517,17 @@ function useActionRuntime(
 // -----------------------------
 function useBinder(state: any) {
   return useCallback((node: DynNode): DynNode => {
-    const ctx = { state } as any;
-    const bound: DynNode = { ...node };
-    if (bound.bind?.text)  bound.text  = applyTemplate(bound.bind.text, ctx);
-    if (bound.bind?.attrs) bound.attrs = { ...(bound.attrs || {}), ...deepApplyBindings(bound.bind.attrs, ctx) };
-    if (bound.bind?.style) bound.style = { ...(bound.style || {}), ...deepApplyBindings(bound.bind.style, ctx) };
-    if (bound.text)  bound.text  = applyTemplate(bound.text, ctx);
-    if (bound.attrs) bound.attrs = deepApplyBindings(bound.attrs, ctx);
-    if (bound.style) bound.style = deepApplyBindings(bound.style, ctx);
-    if (typeof bound.children === "string") bound.children = applyTemplate(bound.children, ctx);
-    return bound;
+    const ctx = { state };
+    const bound = { ...node };
+    if (bound.bind?.text)  bound.text  = bound.bind.text;
+    if (bound.bind?.attrs) bound.attrs = { ...(bound.attrs || {}), ...(bound.bind.attrs || {}) };
+    if (bound.bind?.style) bound.style = { ...(bound.style || {}), ...(bound.bind.style || {}) };
+    delete (bound as any).bind;
+    return walkAndTemplate(bound, ctx);
   }, [state]);
 }
+
+
 
 function RenderNode({
   node, run, bind,
@@ -917,7 +929,13 @@ export const MetaBlockView = ({
 // -----------------------------
 const config: ComponentConfig<MetaBlockProps> = {
   fields: {
-    viewSchema: { type: "textarea", label: "View Schema (JSON) — separa view dos dados" },
+    viewSchema: { 
+      type: "custom", 
+      label: "View Schema (JSON) — separa view dos dados",
+      render: ({ value, onChange }) => (
+        <JSONEditorField value={value || ""} onChange={onChange} />
+      )
+    },
     structureMode: {
       type: "select",
       label: "Modo de estrutura",
@@ -926,7 +944,13 @@ const config: ComponentConfig<MetaBlockProps> = {
         { label: "Livre (free)", value: "free" },
       ],
     },
-    css: { type: "textarea", label: "CSS livre (opcional) — concatena com CSS do tema" },
+    css: {
+      type: "custom",
+      label: "CSS livre (opcional) — concatena com CSS do tema",
+      render: ({ value, onChange }) => (
+        <CssEditorField value={value || ""} onChange={onChange} />
+      ),
+    },
     cssScope: {
       type: "radio",
       label: "Isolar CSS nesta instância?",

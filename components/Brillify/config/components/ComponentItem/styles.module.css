@@ -1,21 +1,15 @@
 .componentItem {
-  /* display: flex; */
-  /* flex-direction: column; */
-  /* align-items: center; */
-  /* justify-content: center; */
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  align-items: center;
+  justify-content: space-between;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  /* padding: 20px 0 12px 0; */
-  margin: 8px;
-  /* min-width: 120px; */
-  /* min-height: 120px; */
   transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
   cursor: grab;
-  border: 1.5px solid #ececec;
-  width: 50%;
-  /* flex: 1 1 45%; */
-  /* max-width: 180px; */
+  border: 1px solid #dcdcdc;
 }
 
 .componentItem:hover {
@@ -34,10 +28,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 10px;
-  background: #f3f4f6;
+  width: 28px;
+  height: 28px;
   border-radius: 12px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
@@ -49,8 +41,8 @@
 }
 
 .name {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   color: #22223b;
   letter-spacing: 0.01em;
   text-align: center;

@@ -45,4 +45,5 @@ export const LoadingText = styled.div`
   font-size: 24px;
   font-weight: bold;
   color: purple;
+  font-family: var(--font-public-sans), sans-serif;
 `;
