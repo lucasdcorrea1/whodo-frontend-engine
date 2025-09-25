@@ -984,9 +984,9 @@ const config: ComponentConfig<MetaBlockProps> = {
         { label: "Não (global)", value: false },
       ]
     },
-    initialState: { type: "textarea", label: "Estado efêmero (JSON) — não persiste no DB" },
-    tree: { type: "textarea", label: "Árvore (fallback) — evite se usar DB.type" },
-    mechanics: { type: "textarea", label: "Mecânicas (JSON) – avançado" },
+    // initialState: { type: "textarea", label: "Estado efêmero (JSON) — não persiste no DB" },
+    // tree: { type: "textarea", label: "Árvore (fallback) — evite se usar DB.type" },
+    // mechanics: { type: "textarea", label: "Mecânicas (JSON) – avançado" },
     maxWidth: { type: "text", label: "Largura Máxima do container outer" },
     align: {
       type: "select",
@@ -1009,14 +1009,14 @@ const config: ComponentConfig<MetaBlockProps> = {
       ],
     },
     seedData: { type: "textarea", label: "Semente do DB (JSON) — usada só se a chave não existir" },
-    autosave: {
-      type: "radio",
-      label: "Salvar automaticamente ao alterar db",
-      options: [
-        { label: "Não", value: false },
-        { label: "Sim", value: true },
-      ],
-    },
+    // autosave: {
+    //   type: "radio",
+    //   label: "Salvar automaticamente ao alterar db",
+    //   options: [
+    //     { label: "Não", value: false },
+    //     { label: "Sim", value: true },
+    //   ],
+    // },
   },
   defaultProps: {
     structureMode: "single",
