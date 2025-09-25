@@ -932,7 +932,7 @@ export const MetaBlockView = ({
   return (
     <Box
       data-scope={scopeIdRef.current}
-      sx={{ mx: "auto", maxWidth, px: { xs: 2, sm: 3 }, py: { xs: 3, md: 5 } }}
+      sx={{ maxWidth }}
     >
       {scopedCss ? <style dangerouslySetInnerHTML={{ __html: scopedCss }} /> : null}
 
@@ -941,9 +941,7 @@ export const MetaBlockView = ({
           Forneça DB com <b>type</b> válido em localStorage (ex.: testimonial ou product).
         </Box>
       ) : (
-        <Box sx={{ display: "flex", justifyContent, width: "100%" }}>
-          <RenderNode node={safeTree} run={run} bind={bind} />
-        </Box>
+        <RenderNode node={safeTree} run={run} bind={bind} />
       )}
     </Box>
   );
