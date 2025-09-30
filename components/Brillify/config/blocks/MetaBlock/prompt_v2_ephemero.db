@@ -192,3 +192,5 @@ Classes usadas no VIEW_SCHEMA batem com o CSS.
 COM DB: bindings {{db.data.*}} corretos; EFÊMERO: sem {{db.*}} (use literais ou state.* se necessário).
 
 Responsivo, acessível e seguindo Material Design.
+
+Faça em estado efêmero

@@ -109,10 +109,9 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
   return (
     <StoreThemeContext.Provider value={{ theme: themeName, toggleTheme, fetchBanners }}>
       <SessionProvider>
-        {/* 5) Aplique as variáveis CSS no escopo da árvore com as .variable classes */}
         <div className={publicaSans.variable}>
           <ThemeProvider theme={theme}>
-            <CssBaseline enableColorScheme />
+            {/* <CssBaseline enableColorScheme /> */}
             <CheckoutProvider>
               {children}
               <Footer />

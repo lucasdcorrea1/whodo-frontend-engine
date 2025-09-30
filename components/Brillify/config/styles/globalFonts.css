@@ -3,12 +3,13 @@
 
 :root {
   /* Define a variável CSS para Public Sans */
+  --foreground-rgb: 0, 0, 0;
   --font-public-sans: 'Public Sans';
 }
 
 body {
   font-family: var(--font-public-sans), sans-serif;
-  color: black;
+  color: rgb(var(--foreground-rgb));
 }
 /* Garante que a fonte esteja disponível para o editor */
 .puck-editor {
