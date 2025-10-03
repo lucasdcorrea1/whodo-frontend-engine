@@ -18,6 +18,8 @@ import { CarouselDefault } from "./blocks/NexPackage/CarouselDefault";
 import { Column } from "./blocks/Grid/Column";
 import { Row } from "./blocks/Grid/Row";
 import { Stack } from "./blocks/Grid/Stack";
+import { Flex } from "./blocks/Grid/Flex";
+import { Box } from "./blocks/Grid/Box";
 import { Cards } from "./blocks/Cards";
 import { ScrollBanner } from "./blocks/ScrollBanner";
 import { HeaderWithMenu, HeaderEcommerce } from "./blocks/Headers";
@@ -37,7 +39,7 @@ const config = {
     },
     layout: {
       title: "Básico",
-      components: ["Grid", "Container", "Column", "Row", "Space", "Stack", "Button"]
+      components: ["Flex", "Box", "Container", "Column", "Row", "Stack", "Space", "Grid", "Button"]
     },
     typography: {
       title: "Tipografia",
@@ -73,6 +75,8 @@ const config = {
     HeaderEcommerce,
     // Layout
     MetaBlock,
+    Flex,
+    Box,
     Grid,
     Text,
     Container,
